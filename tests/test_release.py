@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts import installer, release
+from scripts import installer, portable, release
 
 
 def test_archive_preserves_nested_files_and_ignores_plain_directories(tmp_path):
@@ -121,9 +121,10 @@ def test_release_documents_and_version():
     assert json.loads((release.base / "package.json").read_text("utf8"))["license"] == "GPL-2.0-or-later"
     for name in ("README.md", "README.en.md"):
         intro = (release.base / name).read_text("utf8")
-        setup = f"https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v{release.version}/{installer.SETUP}"
-        assert intro.count(f'href="{setup}"') == 2
-        assert f'href="{setup}"><img' in intro
+        for asset in (installer.SETUP, portable.EXE):
+            link = f"https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v{release.version}/{asset}"
+            assert intro.count(f'href="{link}"') == 2
+            assert f'href="{link}"><img' in intro
         assert f"{release.label}-Windows-x64.zip" not in intro
         assert f"/releases/tag/v{release.version}" in intro
         assert "npm.cmd" not in intro and "pip install" not in intro

@@ -4,7 +4,7 @@ Luma Photos 0.5.6 · Windows x64 · Open-source release
 
 项目自有源代码、原创文档和程序图标采用 GNU GPL 第 2 版或以后版本（GPL-2.0-or-later），见同级 LICENSE。第三方组件、商标、外部内容、照片、地图和数据各自保留相应的权利和许可。示例的时间、配对信息和练习地点用于演示。没有任何供应商或素材提供者为流光相册背书。
 
-离线许可文本位于 Windows 包的 `_internal/guide/licenses/` 或源码的 `guide/licenses/`，素材说明位于该目录上一级的 `素材与组件.txt`。源代码中另有 `docs/atlas.json` 与 `docs/localities.json`，记录地图输入和摘要。依赖版本与 SHA-256 见 `requirements-build.txt`、`requirements.txt` 与 `package-lock.json`。
+安装版和旧版 ZIP 的离线许可文本位于 `_internal/guide/licenses/`。单文件免安装版将这些文本和项目许可一并打包，运行时可从“使用说明”底部打开“来源与组件”，旁边的 `licenses` 文件夹里有各组件的许可文本。源码对应目录为 `guide/licenses/`。源代码中另有 `docs/atlas.json` 与 `docs/localities.json`，记录地图输入和摘要。依赖版本与 SHA-256 见 `requirements-build.txt`、`requirements.txt` 与 `package-lock.json`。
 
 ## 媒体组件
 

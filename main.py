@@ -5,10 +5,8 @@ import sys
 import uuid
 from pathlib import Path
 
-import webview
-
 from app.diagnostics import LOG_NAME, event_log
-from app.server import BASE, Desktop
+from app.startup import check_bundle, show_problem, startup_problem
 
 LOG = logging.getLogger("luma")
 
@@ -18,6 +16,12 @@ def run_desktop(home, *, source=None, qa=None):
     logging.basicConfig(handlers=[event_log(home)], level=logging.WARNING)
     if sys.platform == "win32":
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Luma.Photos.Local.1")
+        if getattr(sys, "frozen", False):
+            check_bundle(Path(sys._MEIPASS))
+    import webview
+
+    from app.server import BASE, Desktop
+
     webview.settings["ALLOW_FILE_URLS"] = False
     desktop = Desktop(home)
     url = desktop.bind()
@@ -100,15 +104,11 @@ if __name__ == "__main__":
             run_desktop(
                 home, source=sys.argv[1:] if len(sys.argv) > 2 else sys.argv[1] if len(sys.argv) > 1 else None
             )
-    except Exception:
-        LOG.exception("Startup failed")
+    except Exception as exc:
+        problem = startup_problem(exc)
+        LOG.exception("Startup failed", extra={"startup_code": problem.name})
         if verify_run:
             sys.exit(1)
         if not getattr(sys, "frozen", False):
             raise
-        ctypes.windll.user32.MessageBoxW(
-            0,
-            "启动失败。请先完整解压，确认已安装 Microsoft Edge WebView2。诊断记录位于\n" + str(home / LOG_NAME),
-            "流光相册",
-            16,
-        )
+        show_problem(problem, home / LOG_NAME)

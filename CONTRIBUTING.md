@@ -87,9 +87,21 @@ try {
 
 运行 `.\build.ps1` 生成前端、离线说明、测试结果、源码归档和便携包。同一版本已有交付时，打包脚本拒绝覆盖。仅更新文档时无需重新发布。
 
+#### 单文件免安装版
+
+在编译前端、生成说明并核对锁定依赖后，用 Windows x64 和 CPython 3.12 执行以下命令。它会单独构建 EXE，保留已发布的 MSI 和 ZIP。
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.portable
+```
+
+[打包脚本](scripts/portable.py)复用 [PyInstaller 配置](LumaPhotos.spec)，审核来源清单、内嵌资源、许可文本和 FFmpeg，输出 `release/LumaPhotos-<版本>-Portable-x64.exe`。单文件程序启动时在临时目录展开组件，不注册安装项，不需要提升权限。正常退出会清理程序临时目录。与安装版共用当前用户的本机资料库，切换版本前先退出应用。
+
+测试时把 EXE 单独放进包含中文和空格的目录，从不同工作目录运行。保留下载来源标记，在未安装流光的环境测试启动、帮助、实况播放、编辑和导出。运行 `--self-test` 时使用内置样张和独立资料目录，核对本次结果的 `ok` 字段。另测只读来源、缺失运行时和 Windows 阻止组件加载的情况。发布页须链接对应源码和校验值。
+
 #### Windows 安装包
 
-默认分发当前用户安装版。Windows 资源管理器解压来自浏览器的 ZIP 时，可能把互联网来源标记传给其中的组件。.NET Framework 可能因此拒绝加载 Python.Runtime.dll 或 WebView2 程序集。仅运行本地构建或检查 ZIP 的校验值，无法覆盖这个场景。
+Windows 资源管理器解压来自浏览器的旧 ZIP 时，可能把互联网来源标记传给其中的组件，导致 .NET Framework 拒绝加载 Python.Runtime.dll 或 WebView2 程序集。仅运行本地构建或检查 ZIP 的校验值，无法覆盖这个场景。
 
 安装包由审核过的 Windows ZIP 制作。使用项目指定的 Windows x64 CPython 3.12、系统 Windows Installer 和 MakeCab。打包工具用到 3.12 中的 `msilib`，终端用户无需安装 Python。下面以 0.5.6 发布时的 ZIP 和已核对的 SHA-256 为例。
 

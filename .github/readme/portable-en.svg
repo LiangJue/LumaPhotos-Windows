@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="44" viewBox="0 0 132 44" role="img" aria-label="Portable">
+  <rect width="132" height="44" rx="22" fill="#e5f1ff"/>
+  <path transform="translate(23 13)" d="M9 1v10m-4-4 4 4 4-4M2 11v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="#0059be" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="78" y="27.4" fill="#0059be" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei UI, PingFang SC, sans-serif" font-weight="600" font-size="16">Portable</text>
+</svg>

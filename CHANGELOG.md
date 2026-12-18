@@ -2,7 +2,8 @@
 
 ## [0.5.6](https://github.com/LiangJue/LumaPhotos-Windows/releases/tag/v0.5.6) · 2026-12-18 · 首个公开版本
 
-- Windows 10 / 11 的 64 位用户请优先下载 [安装版](https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Setup-x64.msi)。原 ZIP 在部分电脑上解压后，Windows 会阻止组件加载，导致程序无法启动。新版安装包沿用相同的程序文件，检查 WebView2，在桌面和开始菜单创建快捷方式。已能正常使用便携版的用户可以继续使用。
+- Windows 10 / 11 64 位现在提供两种下载。直接双击[单文件免安装版](https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Portable-x64.exe)，或使用[安装版](https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Setup-x64.msi)创建桌面和开始菜单快捷方式。切换前请先退出另一版，两者共用同一 Windows 用户的本机资料库。
+- 旧 ZIP 在部分电脑上解压后，Windows 会阻止组件加载，导致程序无法启动。免安装版无需手动解压，启动时会区分缺少 WebView2、程序组件加载失败和本机读写问题。已有的安装包与旧 ZIP 没有被替换。
 - 诊断日志改为只记事件位置、类别和必要的数字状态。媒体解码不再将 FFmpeg 的原始错误文本写入日志，关闭继承的命令报告，元数据探测使用同一套本地协议限制。
 - 离线地图在适合的切片上采用整数坐标差值并保留旧格式读取能力。说明图无损压缩，同一份资源可供指南与源码文档复用。没有修改用户的资料库格式。
 - 统一图库、相簿、比较列表与未读项目的可用照片筛选，保留原有排序和断盘处理。锁定 Windows 构建与运行依赖，新增分发清单检查、隐私检查和地图全量对照测试。

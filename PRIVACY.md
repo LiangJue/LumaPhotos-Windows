@@ -10,6 +10,8 @@ Windows 0.5.6 · [English summary](#english-summary)
 
 ## 哪些数据会留下
 
+单文件免安装版和安装版共用当前 Windows 账户的本机资料目录。免安装版启动时会把程序组件展开到系统临时目录，正常退出后清理该临时目录。复制 EXE 不会带走相簿、预览或编辑记录。删除 EXE 也不会删除这些资料。
+
 | 位置 | 内容和处理方式 |
 | --- | --- |
 | `%LOCALAPPDATA%\LumaPhotos\index.sqlite3` 及其伴随文件 | 文件名、原路径、最近来源、相簿、收藏、说明、编辑记录、分析结果和位置等。存于本机，未提供应用层加密。移除最近来源只移除入口 |
@@ -27,5 +29,7 @@ Windows 0.5.6 · [English summary](#english-summary)
 换机前退出程序，备份原件和本机资料目录，先处理尚待恢复的项目。完整清除本机资料会丢失相簿、编辑与恢复记录。应用内清除不等于物理擦除，也不会删除其他备份。
 
 ## English summary
+
+The single-file and installed editions share the current Windows user's local library. The standalone EXE unpacks program files into a temporary folder at launch and removes that folder on normal exit. Copying or deleting the EXE does not copy or erase your library.
 
 Luma processes selected files locally. Its unencrypted local database, previews, recovery records and optional location index can contain sensitive data. Removing an album reference leaves the file in place. Moving an item to recovery changes the files on disk. Originals retain metadata. Inspect exported files before sharing. Never post a library database, unredacted logs, URLs, photos or coordinates in a public issue. See [security reporting](SECURITY.md).

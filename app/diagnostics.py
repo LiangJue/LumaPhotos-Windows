@@ -25,6 +25,12 @@ class EventFormatter(logging.Formatter):
         result = f"{self.formatTime(record)} {record.levelname} {site}:{record.lineno}"
         if record.exc_info:
             result += " " + failure_kind(record.exc_info[1])
+        code = getattr(record, "startup_code", None)
+        if record.msg == "Startup failed" and type(code) is str:
+            from .startup import Problem
+
+            if code in Problem.__members__:
+                result += " startup=" + code
         if (
             record.msg == "FFmpeg exited with code %d"
             and isinstance(record.args, tuple)
