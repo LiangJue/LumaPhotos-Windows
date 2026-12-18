@@ -87,6 +87,27 @@ try {
 
 运行 `.\build.ps1` 生成前端、离线说明、测试结果、源码归档和便携包。同一版本已有交付时，打包脚本拒绝覆盖。仅更新文档时无需重新发布。
 
+#### Windows 安装包
+
+默认分发当前用户安装版。Windows 资源管理器解压来自浏览器的 ZIP 时，可能把互联网来源标记传给其中的组件。.NET Framework 可能因此拒绝加载 Python.Runtime.dll 或 WebView2 程序集。仅运行本地构建或检查 ZIP 的校验值，无法覆盖这个场景。
+
+安装包由审核过的 Windows ZIP 制作。使用项目指定的 Windows x64 CPython 3.12、系统 Windows Installer 和 MakeCab。打包工具用到 3.12 中的 `msilib`，终端用户无需安装 Python。下面以 0.5.6 发布时的 ZIP 和已核对的 SHA-256 为例。
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.installer .\release\LumaPhotos-0.5.6-Windows-x64.zip --sha256 1a994c9d5245d74c0f5a9bb3145d0e99c0461f3dafb163c77a27147fe62619b5
+```
+
+[安装包脚本](scripts/installer.py)校验输入后生成单个 MSI。程序放在当前用户的 `%LOCALAPPDATA%\Programs\LumaPhotos`，资料库仍在 `%LOCALAPPDATA%\LumaPhotos`。安装包使用系统标准操作，不修改安全策略。修复和卸载由 Windows Installer 处理。升级时保留产品系列标识并递增版本号。
+
+发布验收请用干净的 Windows 用户环境，保留系统的默认安全设置。
+
+1. 用浏览器下载正式附件，核对来源及校验值。记录任何 SmartScreen 提示，区分发布者信誉、病毒检测和程序启动失败。不要停用防护。
+2. 在已安装和缺少 WebView2 的环境分别检查直接安装和微软运行时指引。检查中文路径、桌面和开始菜单快捷方式。确认安装后的文件与审核过的 ZIP 逐项相同。
+3. 从快捷方式启动，用内置样张检查实况、编辑和导出。运行 `& "$env:LOCALAPPDATA\Programs\LumaPhotos\流光相册.exe" --self-test` 后查看 `%LOCALAPPDATA%\LumaPhotos\diagnostics` 内本次的 `result.json`，确认 `ok` 为真。自检使用独立测试图库。
+4. 验证修复和卸载，核对测试资料库与照片未被删除。发布后用未登录浏览器复核两个语言版本的下载按钮、公开安装包与帮助链接。
+
+#### 说明和发布素材
+
 - 修改操作说明或功能地图时，编辑 `docs/` 下的 HTML 模板和 `features.json`，再运行 `.\.venv\Scripts\python.exe -m scripts.make_docs`。同名素材和许可在 `guide/` 中是离线交付副本，需要保留。
 - [源码打包工具](scripts/release.py)会比对[审核清单](docs/sample-files.json)中的文件名和资源哈希。新增文件前请先审核内容，再调整清单。不要收录个人照片、真实位置、私人测试记录、交接资料或本机环境。
 - 公开分发前核对第三方组件、样本和地图署名及对应源码的提供要求。

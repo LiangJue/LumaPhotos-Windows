@@ -6,12 +6,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Windows-x64.zip"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/download-zh.png" width="210" alt="免费下载 Windows 版"></a>
+  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Setup-x64.msi"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/download-zh.png" width="210" alt="免费下载 Windows 版"></a>
 </p>
 
 <p align="center">
   Windows 10/11 · 64 位 · <a href="README.en.md">English</a><br>
-  <sub>115 MB · 完整解压后双击「流光相册.exe」</sub>
+  <sub>102 MB · 安装后从桌面打开 · <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/tag/v0.5.6">安装帮助</a></sub>
 </p>
 
 <br>
@@ -81,5 +81,5 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Windows-x64.zip">免费下载流光相册</a></strong>
+  <strong><a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Setup-x64.msi">免费下载流光相册</a></strong>
 </p>

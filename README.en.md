@@ -6,12 +6,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Windows-x64.zip"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/download-en.png" width="238" alt="Download Luma Photos for Windows"></a>
+  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Setup-x64.msi"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/download-en.png" width="238" alt="Download Luma Photos for Windows"></a>
 </p>
 
 <p align="center">
   Windows 10/11 · 64-bit · <a href="README.md">中文</a><br>
-  <sub>Extract the 115 MB ZIP and open 流光相册.exe.<br>The app is free and in Simplified Chinese.</sub>
+  <sub>102 MB · Run the installer · <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/tag/v0.5.6">Setup help</a><br>The app is free and in Simplified Chinese.</sub>
 </p>
 
 <br>
@@ -80,5 +80,5 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Windows-x64.zip">Download Luma Photos for free</a></strong>
+  <strong><a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Setup-x64.msi">Download Luma Photos for free</a></strong>
 </p>
