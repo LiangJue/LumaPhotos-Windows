@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="@@icon@@"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>流光相册 · iPhone 照片功能地图</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:135px;color-scheme:light dark}
+:root{--bg:#f5f5f7;--card:white;--line:#dedfe5;--main:#18191b;--info:#575b66;--blue:#0263c2;--chip:#e4f1ff}
+@media(prefers-color-scheme:dark){:root{--bg:#101013;--card:#1e1f23;--line:#37383e;--main:#f6f6f8;--info:#c2c4cf;--blue:#67b4ff;--chip:#183654}}
+body{background:var(--bg);color:var(--main);font:15px/1.65 "Segoe UI Variable","Microsoft YaHei UI",sans-serif;margin:0}main,nav{width:min(1180px,92%);margin:auto}
+nav,.bar,.kicker{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:69px;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:650;display:inline-flex;gap:10px;align-items:center}.brand img{width:37px;height:37px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{padding:49px 0 25px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4vw,54px);letter-spacing:-1.4px;line-height:1.22;margin:14px 0}
+h2{font-size:23px;margin-bottom:9px;letter-spacing:-.4px}
+h3{font-size:17px}p{color:var(--info)}header p{max-width:900px;font-size:16px}
+small,.kicker{font-size:13px;color:var(--info)}.kicker b{color:var(--blue);font-weight:620}
+.road{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin-bottom:24px}
+.road button{font:inherit;cursor:pointer;text-align:left;background:var(--card);border:1px solid var(--line);padding:21px;color:var(--main);border-radius:21px;display:flex;flex-direction:column;gap:8px}
+.road button:hover{border-color:var(--blue)}.road b{color:var(--blue);font-size:13px}.road p{font-size:14px}
+blockquote{margin:20px 0 38px;padding:1px 18px;border-left:3px solid var(--blue);font-size:14px;color:var(--info)}
+.bar{position:sticky;top:0;z-index:5;padding:14px 0;background:var(--bg);gap:8px;flex-wrap:wrap}
+select,input,.reset{font:inherit;color:inherit;min-height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:6px 12px}
+select,.reset{cursor:pointer}input{flex:1;min-width:160px}.reset{color:var(--blue)}
+.summary{margin:2px 0 12px;font-size:13px;color:var(--info)}
+.table{background:var(--card);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.tr{display:grid;grid-template-columns:1fr 2fr 2.1fr 84px;gap:22px;border-top:1px solid var(--line);align-items:start;padding:21px 23px}
+.tr.top{border:0;background:color-mix(in srgb,var(--card) 91%,var(--info));font-weight:600;font-size:13px;color:var(--info);padding-block:13px}
+.tr p{font-size:14px}.tr h3{font-size:16px;margin-top:4px}.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:550;margin:0 4px 4px 0;color:var(--blue);background:var(--chip)}
+.hold{background:var(--bg);color:var(--info)}.yes{background:#cbf3df;color:#14613a}.some{background:#ffedce;color:#804d00}
+.tr a{font-size:13px;white-space:nowrap}
+.end{padding:25px 2px 56px;font-size:13px}
+@media(max-width:850px){.road{grid-template-columns:1fr}.tr{grid-template-columns:1fr;gap:10px}.tr.top{display:none} .bar{position:static}nav{font-size:13px}.kicker{align-items:start;flex-direction:column}}
+@media print{.bar,nav a,.reset{display:none}.road{grid-template-columns:1fr}.tr,.road button{break-inside:avoid}.tr{padding:12px}.tr a{white-space:normal}body{background:white;color:black}p{color:#333}main{width:100%}}
+</style></head>
+<body><nav><div class="brand"><img alt="" src="@@icon@@">流光相册</div><a href="使用说明.html">返回使用说明 ↗</a></nav>
+<main><header><div class="kicker"><b>操作索引　/　Windows 版 0.5.6</b><span>2026 年 12 月 18 日</span></div>
+<h1>iPhone 照片功能地图</h1>
+<p>想找某个按钮？试着搜索“拖入”“实况封面”“按城市”或“未读”。已支持的项目可以直接跳到<a href="使用说明.html">离线操作说明</a>。右侧 Apple 链接需要联网，机型、系统和素材格式会影响手机上能看到的功能。</p>
+</header>
+<section class="road">
+<button data-go="看照片"><b>浏览与定位</b><h3>从实况到一趟旅程</h3><p>用 Windows 打开一张照片，按时间、地点或目录回看。</p></button>
+<button data-go="整理照片"><b>选片与恢复</b><h3>留下喜欢的照片</h3><p>建立相簿，比较连拍，找相似与完全重复，恢复误选的项目。</p></button>
+<button data-go="编辑与导出"><b>调整与保存</b><h3>换封面，导出副本</h3><p>修剪实况、调整颜色和构图，导出原件或编辑后的作品。</p></button>
+</section>
+<blockquote>本版按 60 个 iPhone 用户任务逐项对照。选“尚未提供”可查看候选、暂缓和不纳入计划的项目。点上方卡片只看对应操作。</blockquote>
+<h2 id="inventory">功能对照</h2>
+<div class="bar"><input type="search" aria-label="搜索功能" placeholder="搜索实况、人像、调色、地点…">
+<select aria-label="功能分类" id="category"><option value="">所有分类</option></select>
+<select aria-label="覆盖状态" id="state"><option value="">所有状态</option></select>
+<select aria-label="任务" id="plan"><option value="">全部任务</option></select>
+<button class="reset">重置</button></div>
+<div class="summary" role="status"></div>
+<div class="table"><div class="tr top"><div>功能</div><div>iPhone 上的体验</div><div>在流光里怎么做</div><div>官方依据</div></div><div id="list"></div></div>
+<p class="end">“已有”表示覆盖这一项的主要任务。“部分”表示已实现其中一些操作，细节以第三列为准。“候选”与“暂缓”均未交付。“不纳入”仅用于对照，不在流光开发计划内。1–51 对应手册主章节，52–60 为关联能力。索引按用户任务归纳，不包括相机拍摄参数、机型专属界面的全部差别或未公开的内部算法。<a target="_blank" rel="noreferrer" href="https://support.apple.com/zh-cn/guide/iphone/iphc259d0ac7/27/ios/27">查看 Apple 手册</a></p>
+</main>
+<script>
+const features=@@features@@
+const q=document.querySelector('input'),fields=[...document.querySelectorAll('select')],box=document.querySelector('#list')
+function render(){
+ let list=features.filter(a=>fields.every(x=>!x.value||x.value===a[x.id])&&q.value.toLowerCase().trim().split(/\s+/).every(v=>Object.values(a).join(' ').toLowerCase().includes(v)))
+ document.querySelector('.summary').textContent='显示 '+list.length+' / '+features.length+' 个主题'
+ box.innerHTML=list.map(a=>`<div class="tr"><div><small>${String(a.id).padStart(2,'0')}　${a.category}</small><h3>${a.name}</h3></div><p>${a.apple}</p><div><span class="tag ${a.state==='已有'?'yes':a.state==='部分'?'some':['暂缓','不纳入'].includes(a.state)?'hold':''}">${a.state}</span><span class="tag hold">${a.plan}</span><p>${a.luma}</p>${a.help?'<a class="how" href="使用说明.html#'+a.help+'">查看操作步骤 →</a>':''}</div><a href="${a.source}" rel="noreferrer" target="_blank">Apple ↗</a></div>`).join('')||'<p style="padding:24px">没有符合条件的功能，试试清除筛选。</p>'
+}
+function reset(){fields.forEach(x=>x.value='');q.value='';render()}
+fields.forEach(x=>{[...new Set(features.map(a=>a[x.id]))].sort().forEach(v=>x.add(new Option(v,v)));x.onchange=render})
+q.oninput=render;document.querySelector('.reset').onclick=reset
+document.querySelectorAll('button[data-go]').forEach(el=>el.onclick=()=>{reset();document.querySelector('#plan').value=el.dataset.go;render();document.querySelector('#inventory').scrollIntoView({behavior:'smooth'})})
+render()
+</script></body></html>
+

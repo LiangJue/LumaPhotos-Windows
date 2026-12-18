@@ -1,0 +1,29 @@
+{
+  "name": "lumaphotos",
+  "version": "0.5.6",
+  "description": "Offline Live Photo viewer and editor for Windows",
+  "scripts": {
+    "test": "tsc",
+    "build": "tsc && vite build ui --base=./ --outDir ../web --emptyOutDir"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@tanstack/react-virtual": "3.15.0",
+    "leaflet": "1.9.4",
+    "lucide-react": "1.92.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/leaflet": "1.9.23",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "png-to-ico": "3.0.2",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2",
+    "vite": "8.4.3"
+  },
+  "license": "GPL-2.0-or-later",
+  "private": true
+}

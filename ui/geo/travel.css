@@ -1,0 +1,191 @@
+.travel-settings.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: min(570px, 95vw);
+  --sub: #b8bac3;
+  --sky: #82c6fc;
+}
+.travel-options-scroll {
+  overflow-y: auto;
+  padding: 1px 7px 1px 2px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.travel-settings.panel .geo-dialog-actions {
+  margin-top: 14px;
+}
+.travel-settings.panel .modal-title {
+  margin-bottom: 6px;
+}
+.travel-settings h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.travel-settings h3 svg {
+  color: var(--sky);
+}
+.home-heading,
+.home-radius,
+.selected-homes,
+.home-detected,
+.travel-choice button,
+.home-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.home-heading,
+.home-radius {
+  justify-content: space-between;
+  margin: 13px 0 9px;
+}
+.home-heading .segdark button {
+  font-size: 13px;
+  padding-inline: 12px;
+}
+.home-detected {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 14px 16px;
+  background: #548bd214;
+  border-radius: 15px;
+  border: 1px solid #75bcff13;
+}
+.home-detected strong {
+  font-size: 17px;
+  color: #b7dcff;
+}
+.home-detected span,
+.home-radius label {
+  font-size: 13px;
+  color: #e0e2e9;
+}
+.home-detected span {
+  margin-left: auto;
+  color: var(--sky);
+}
+.home-detected p,
+.home-options p {
+  margin: 2px 0;
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.63;
+}
+.home-radius .clean-input {
+  border-radius: 12px;
+}
+.travel-settings .geo-search {
+  margin: 9px 0 4px;
+}
+.selected-homes {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.selected-homes .mini {
+  color: #8ccaff;
+  background: #3198ff1e;
+  height: 31px;
+}
+.selected-homes .mini small {
+  font-size: 11px;
+  color: var(--sub);
+}
+.selected-homes > span {
+  font-size: 13px;
+  color: var(--sub);
+}
+.home-options {
+  max-height: 126px;
+  overflow-y: auto;
+  padding: 2px 2px;
+  scrollbar-width: thin;
+}
+.home-option {
+  width: 100%;
+  border-radius: 10px;
+  justify-content: start;
+  font-size: 13px;
+  padding: 8px 9px;
+  gap: 8px;
+}
+.home-option:hover {
+  background: #fff1;
+}
+.home-option svg {
+  color: var(--sky);
+}
+.home-option svg:last-child {
+  margin-left: auto;
+}
+.home-option small {
+  font-size: 12px;
+  color: var(--sub);
+}
+.home-option strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.travel-settings .fine {
+  margin: 6px 0 17px;
+}
+.travel-choice {
+  border-radius: 15px;
+  background: #0f111526;
+  overflow: hidden;
+  margin: 9px 0;
+}
+.travel-choice button {
+  justify-content: flex-start;
+  font-size: 13px;
+  text-align: left;
+  width: 100%;
+  padding: 12px 15px;
+  border-bottom: 1px solid #ffffff0a;
+}
+.travel-choice button strong {
+  font-weight: 600;
+  min-width: 60px;
+}
+.travel-choice button span {
+  font-size: 13px;
+  color: var(--sub);
+}
+.travel-choice button svg {
+  margin-left: auto;
+  color: var(--sky);
+}
+.travel-choice button[aria-pressed='true'] {
+  background: #4da4ff1f;
+  color: var(--sky);
+}
+.travel-choice button:hover {
+  background: #ffffff15;
+}
+@media (max-height: 760px) {
+  .travel-settings.panel {
+    padding: 17px 20px;
+  }
+  .travel-settings .modal-title {
+    margin-bottom: 8px;
+  }
+  .travel-settings .geo-dialog-actions {
+    margin-top: 11px;
+  }
+  .travel-settings .fine {
+    margin: 5px 0 9px;
+  }
+  .home-options {
+    max-height: 85px;
+  }
+  .home-heading,
+  .home-radius {
+    margin: 7px 0;
+  }
+  .travel-choice button {
+    padding: 9px 11px;
+  }
+}

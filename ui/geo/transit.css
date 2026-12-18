@@ -1,0 +1,161 @@
+.trip-items .on-way-count {
+  color: #a8acb6;
+  font-size: 12px;
+}
+.geo-rail .day-toggle {
+  gap: 2px;
+  flex-shrink: 0;
+}
+.geo-rail .day-toggle button {
+  flex: 1 1 auto;
+  font-size: 12px;
+  padding: 0 6px;
+  min-width: 0;
+}
+.trip-tools .trip-classify {
+  background: #237fd62b;
+  color: #91ceff;
+}
+.geo-rail .geo-district {
+  color: #a8c9db;
+  user-select: text;
+}
+.stop-areas {
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.stop-areas span {
+  display: block;
+}
+.stop-areas summary {
+  color: var(--sky);
+  cursor: pointer;
+  padding-block: 3px;
+}
+.trip-summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1px 10px;
+}
+.trip-summary span {
+  white-space: nowrap;
+}
+.transit-row {
+  border-top: 1px solid #ffffff10;
+  padding: 3px 0 7px;
+}
+.transit-row h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #d4dcec;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.transit-row h4 svg {
+  color: var(--sky);
+  flex: none;
+}
+.transit-list .transit-row .geo-note {
+  font-size: 12px;
+  margin: 4px 0;
+}
+.transit-editor.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: min(680px, 92vw);
+}
+.transit-editor .modal-title {
+  margin-bottom: 0;
+}
+.transit-editor .geo-dialog-actions {
+  margin-top: 6px;
+}
+.transit-body {
+  overflow-y: auto;
+  min-height: 0;
+  max-height: 52vh;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.transit-option,
+.transit-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.transit-pager {
+  min-height: 42px;
+  border-bottom: 1px solid #ffffff10;
+  margin-bottom: 7px;
+}
+.transit-pager strong,
+.transit-pager .geo-link {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.transit-pager .clean-pages,
+.transit-option .segdark {
+  flex-shrink: 0;
+}
+.transit-option {
+  border-bottom: 1px solid #ffffff09;
+  padding-right: 6px;
+}
+.transit-option .segdark button {
+  height: 29px;
+  font-size: 12px;
+}
+.transit-option .segdark button[aria-pressed='true']:last-child {
+  color: #ffce8e;
+}
+.transit-editor .geo-picker {
+  padding: 4px;
+}
+.transit-editor .geo-picker small {
+  text-align: center;
+}
+.transit-editor .geo-picker [aria-pressed='true'] small {
+  color: #ffd296;
+}
+.transit-editor .geo-picker .geo-print[aria-pressed='true'] {
+  outline: 2px solid #e6b776;
+}
+.album-bar.trip-album-bar {
+  gap: 11px;
+  flex-wrap: wrap;
+}
+.trip-parts button {
+  font-variant-numeric: tabular-nums;
+}
+.trip-album-dates {
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .trip-parts button {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  .album-bar.trip-album-bar {
+    gap: 6px;
+  }
+  .trip-album-dates {
+    font-size: 12px;
+  }
+  .geo-rail .day-toggle button {
+    font-size: 11.5px;
+    padding-inline: 3px;
+  }
+}
+@media (max-width: 810px) {
+  .album-bar.trip-album-bar:has(.trip-parts) > .trip-album-dates,
+  .album-bar.trip-album-bar:has(.trip-parts) > svg {
+    display: none;
+  }
+}

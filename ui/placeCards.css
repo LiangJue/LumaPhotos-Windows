@@ -1,0 +1,90 @@
+.place-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.place-entry {
+  --tint: #83d5ff;
+  --under: #182c3b;
+  border-radius: 18px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100px;
+  padding: 0 clamp(16px, 1.8vw, 32px);
+  gap: 16px;
+  text-align: left;
+  justify-content: start;
+  background: linear-gradient(110deg, var(--under) 15%, #26445c);
+  box-shadow: inset 0 0 0 1px #ffffff0c;
+}
+.place-entry-trips {
+  --tint: #ffb78c;
+  --under: #33232e;
+  background: linear-gradient(110deg, var(--under) 15%, #764357 75%, #c87560);
+}
+.place-art {
+  position: absolute;
+  height: 100%;
+  right: 0;
+  top: 0;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #000 70%);
+  opacity: 0.86;
+  transition: transform 0.4s var(--ease);
+}
+.place-entry::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--under) 25%, transparent 80%);
+}
+.place-entry:hover .place-art {
+  transform: scale(1.07);
+}
+.place-entry .place-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: #ffffff14;
+  color: var(--tint);
+  display: grid;
+  place-items: center;
+}
+.place-entry .place-badge svg {
+  width: 25px;
+  height: 25px;
+  color: var(--tint);
+}
+.place-entry strong,
+.place-entry small {
+  display: block;
+}
+.place-entry strong {
+  font-size: 19px;
+  font-weight: 600;
+}
+.place-entry small {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #ffffffb5;
+}
+.place-entry > svg:last-child {
+  margin-left: auto;
+  color: #fffe;
+  filter: drop-shadow(0 1px 4px #0008);
+}
+@media (max-width: 980px) {
+  .place-entry {
+    height: 85px;
+    gap: 10px;
+  }
+  .place-art {
+    right: -38px;
+    opacity: 0.7;
+  }
+  .place-entry::before {
+    background: linear-gradient(90deg, var(--under) 33%, transparent 95%);
+  }
+}

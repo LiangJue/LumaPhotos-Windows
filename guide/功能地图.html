@@ -1,0 +1,700 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="../ui/pictures/mark.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>流光相册 · iPhone 照片功能地图</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:135px;color-scheme:light dark}
+:root{--bg:#f5f5f7;--card:white;--line:#dedfe5;--main:#18191b;--info:#575b66;--blue:#0263c2;--chip:#e4f1ff}
+@media(prefers-color-scheme:dark){:root{--bg:#101013;--card:#1e1f23;--line:#37383e;--main:#f6f6f8;--info:#c2c4cf;--blue:#67b4ff;--chip:#183654}}
+body{background:var(--bg);color:var(--main);font:15px/1.65 "Segoe UI Variable","Microsoft YaHei UI",sans-serif;margin:0}main,nav{width:min(1180px,92%);margin:auto}
+nav,.bar,.kicker{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:69px;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:650;display:inline-flex;gap:10px;align-items:center}.brand img{width:37px;height:37px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{padding:49px 0 25px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4vw,54px);letter-spacing:-1.4px;line-height:1.22;margin:14px 0}
+h2{font-size:23px;margin-bottom:9px;letter-spacing:-.4px}
+h3{font-size:17px}p{color:var(--info)}header p{max-width:900px;font-size:16px}
+small,.kicker{font-size:13px;color:var(--info)}.kicker b{color:var(--blue);font-weight:620}
+.road{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin-bottom:24px}
+.road button{font:inherit;cursor:pointer;text-align:left;background:var(--card);border:1px solid var(--line);padding:21px;color:var(--main);border-radius:21px;display:flex;flex-direction:column;gap:8px}
+.road button:hover{border-color:var(--blue)}.road b{color:var(--blue);font-size:13px}.road p{font-size:14px}
+blockquote{margin:20px 0 38px;padding:1px 18px;border-left:3px solid var(--blue);font-size:14px;color:var(--info)}
+.bar{position:sticky;top:0;z-index:5;padding:14px 0;background:var(--bg);gap:8px;flex-wrap:wrap}
+select,input,.reset{font:inherit;color:inherit;min-height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:6px 12px}
+select,.reset{cursor:pointer}input{flex:1;min-width:160px}.reset{color:var(--blue)}
+.summary{margin:2px 0 12px;font-size:13px;color:var(--info)}
+.table{background:var(--card);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.tr{display:grid;grid-template-columns:1fr 2fr 2.1fr 84px;gap:22px;border-top:1px solid var(--line);align-items:start;padding:21px 23px}
+.tr.top{border:0;background:color-mix(in srgb,var(--card) 91%,var(--info));font-weight:600;font-size:13px;color:var(--info);padding-block:13px}
+.tr p{font-size:14px}.tr h3{font-size:16px;margin-top:4px}.tag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:550;margin:0 4px 4px 0;color:var(--blue);background:var(--chip)}
+.hold{background:var(--bg);color:var(--info)}.yes{background:#cbf3df;color:#14613a}.some{background:#ffedce;color:#804d00}
+.tr a{font-size:13px;white-space:nowrap}
+.end{padding:25px 2px 56px;font-size:13px}
+@media(max-width:850px){.road{grid-template-columns:1fr}.tr{grid-template-columns:1fr;gap:10px}.tr.top{display:none} .bar{position:static}nav{font-size:13px}.kicker{align-items:start;flex-direction:column}}
+@media print{.bar,nav a,.reset{display:none}.road{grid-template-columns:1fr}.tr,.road button{break-inside:avoid}.tr{padding:12px}.tr a{white-space:normal}body{background:white;color:black}p{color:#333}main{width:100%}}
+</style></head>
+<body><nav><div class="brand"><img alt="" src="../ui/pictures/mark.png">流光相册</div><a href="使用说明.html">返回使用说明 ↗</a></nav>
+<main><header><div class="kicker"><b>操作索引　/　Windows 版 0.5.6</b><span>2026 年 12 月 18 日</span></div>
+<h1>iPhone 照片功能地图</h1>
+<p>想找某个按钮？试着搜索“拖入”“实况封面”“按城市”或“未读”。已支持的项目可以直接跳到<a href="使用说明.html">离线操作说明</a>。右侧 Apple 链接需要联网，机型、系统和素材格式会影响手机上能看到的功能。</p>
+</header>
+<section class="road">
+<button data-go="看照片"><b>浏览与定位</b><h3>从实况到一趟旅程</h3><p>用 Windows 打开一张照片，按时间、地点或目录回看。</p></button>
+<button data-go="整理照片"><b>选片与恢复</b><h3>留下喜欢的照片</h3><p>建立相簿，比较连拍，找相似与完全重复，恢复误选的项目。</p></button>
+<button data-go="编辑与导出"><b>调整与保存</b><h3>换封面，导出副本</h3><p>修剪实况、调整颜色和构图，导出原件或编辑后的作品。</p></button>
+</section>
+<blockquote>本版按 60 个 iPhone 用户任务逐项对照。选“尚未提供”可查看候选、暂缓和不纳入计划的项目。点上方卡片只看对应操作。</blockquote>
+<h2 id="inventory">功能对照</h2>
+<div class="bar"><input type="search" aria-label="搜索功能" placeholder="搜索实况、人像、调色、地点…">
+<select aria-label="功能分类" id="category"><option value="">所有分类</option></select>
+<select aria-label="覆盖状态" id="state"><option value="">所有状态</option></select>
+<select aria-label="任务" id="plan"><option value="">全部任务</option></select>
+<button class="reset">重置</button></div>
+<div class="summary" role="status"></div>
+<div class="table"><div class="tr top"><div>功能</div><div>iPhone 上的体验</div><div>在流光里怎么做</div><div>官方依据</div></div><div id="list"></div></div>
+<p class="end">“已有”表示覆盖这一项的主要任务。“部分”表示已实现其中一些操作，细节以第三列为准。“候选”与“暂缓”均未交付。“不纳入”仅用于对照，不在流光开发计划内。1–51 对应手册主章节，52–60 为关联能力。索引按用户任务归纳，不包括相机拍摄参数、机型专属界面的全部差别或未公开的内部算法。<a target="_blank" rel="noreferrer" href="https://support.apple.com/zh-cn/guide/iphone/iphc259d0ac7/27/ios/27">查看 Apple 手册</a></p>
+</main>
+<script>
+const features=[
+  {
+    "id": 1,
+    "category": "图库浏览",
+    "name": "图库与精选集",
+    "apple": "从统一图库进入回忆、编辑、整理与共享，打开单张后返回原来的浏览位置。",
+    "state": "已有",
+    "plan": "看照片",
+    "luma": "起始页打开文件夹。底栏切换图库与精选集，点左上角的来源名称可以添加来源，也能回到起始页。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphc259d0ac7/27/ios/27",
+    "help": "library"
+  },
+  {
+    "id": 2,
+    "category": "图库浏览",
+    "name": "缩放与时间轴",
+    "apple": "切换年、月、全部，改变网格密度和显示比例，选择要隐藏的项目类型。",
+    "state": "已有",
+    "plan": "看照片",
+    "luma": "在图库上方用减号和加号调整网格密度，底栏切换年、月和全部。点年份或月份封面进入对应范围。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph7d24753a5/27/ios/27",
+    "help": "library"
+  },
+  {
+    "id": 3,
+    "category": "图库浏览",
+    "name": "精选集布局",
+    "apple": "查看、筛选、固定和重新排列精选集及相簿，选择大小图块或精简列表。",
+    "state": "已有",
+    "plan": "看照片",
+    "luma": "打开精选集，点右上角“自定精选集”调整固定项和分区顺序。点标题能收起分区。新用户的固定首项为实况照片。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph4f36c4148/27/ios/27",
+    "help": "collections"
+  },
+  {
+    "id": 4,
+    "category": "图库浏览",
+    "name": "沉浸看图与播放",
+    "apple": "单张缩放、滑动切换、底部缩略带、视频进度和音量，部分设备还能显示空间场景。",
+    "state": "已有",
+    "plan": "看照片",
+    "luma": "点大图隐藏或显示工具栏，F11 切换全屏，滚轮缩放，左右键翻片。打开文件可直接进入单张浏览。支持普通短视频。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph3d267610/27/ios/27",
+    "help": "view"
+  },
+  {
+    "id": 5,
+    "category": "图库浏览",
+    "name": "Apple 参考图像",
+    "apple": "新设备可查看参考信息，按需要共享或随文件传输，验证图像来历需符合苹果的系统条件。",
+    "state": "暂缓",
+    "plan": "尚未提供",
+    "luma": "不声称能验证苹果签名。先保留完整原件，识别参考资源存在与否。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphwvm89mgxhnqr/27/ios/27"
+  },
+  {
+    "id": 6,
+    "category": "整理检索",
+    "name": "文件信息与说明",
+    "apple": "查看设备、拍摄参数、地点和说明，可调整照片时间与位置。",
+    "state": "已有",
+    "plan": "看照片",
+    "luma": "打开大图，点“信息与评分”或按 I，可查拍摄信息、文件位置与实况配对，写下能搜索的说明。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph0edb9c18f/27/ios/27",
+    "help": "view"
+  },
+  {
+    "id": 7,
+    "category": "整理检索",
+    "name": "关键词",
+    "apple": "添加、重命名与管理关键词，按关键词筛选。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "先支持本机多标签和组合搜索，再验证 XMP 交换。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/hq2498vl3iq1/27/ios/27"
+  },
+  {
+    "id": 8,
+    "category": "整理检索",
+    "name": "排序和筛选",
+    "apple": "按拍摄或加入时间排序，组合过滤条件，按需隐藏截屏、同步项目或他人分享的内容。",
+    "state": "部分",
+    "plan": "看照片",
+    "luma": "打开列表右上角的筛选按钮，可切换先后顺序，按类型、标记与日期过滤。当前年份或月份的数量会随范围变化。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph2e66e2f2c/27/ios/27",
+    "help": "collections"
+  },
+  {
+    "id": 9,
+    "category": "整理检索",
+    "name": "星级评分",
+    "apple": "在一到五星之间评分，可按评分缩小浏览范围。",
+    "state": "已有",
+    "plan": "看照片",
+    "luma": "大图右上角“信息与评分”里点星。之后到“精选集 → 更多项目 → 已评分”查看。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/c64zplz6wcgr/27/ios/27",
+    "help": "view"
+  },
+  {
+    "id": 10,
+    "category": "图库浏览",
+    "name": "按日期定位",
+    "apple": "从近日、年份或月份定位到拍摄日，回到相应照片。",
+    "state": "部分",
+    "plan": "看照片",
+    "luma": "图库可按年月进入，精选集按拍摄日找图，也能用 Ctrl + F 搜索日期。完整日历仍待开发。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph0ea0234e0/27/ios/27",
+    "help": "library"
+  },
+  {
+    "id": 11,
+    "category": "智能检索",
+    "name": "人物与宠物",
+    "apple": "识别、命名与合并人脸或宠物，为其更换头像、收藏、纠正、隐藏和排序。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "优先在本机提取人像并允许合并纠错。人脸库单独启用、可清除。宠物另行评估。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph9c7ee918c/27/ios/27"
+  },
+  {
+    "id": 12,
+    "category": "智能检索",
+    "name": "多人合照",
+    "apple": "查找某几个人共同出现的照片，创建或更新合照精选集。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "依赖人物识别，按人物集合取交集并保存为动态查询。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph4307187b0/27/ios/27"
+  },
+  {
+    "id": 13,
+    "category": "智能检索",
+    "name": "地图图库",
+    "apple": "把带坐标的图库或精选集显示在地图上，按地点查看照片或旅程。",
+    "state": "已有",
+    "plan": "看照片",
+    "luma": "精选集 → 地点与旅程 → 地图。看城市、搜索地区、筛年份，或在单张信息里只看这张的拍摄地。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph390138909/27/ios/27",
+    "help": "places"
+  },
+  {
+    "id": 14,
+    "category": "整理检索",
+    "name": "最近保存",
+    "apple": "集中显示从其他来源保存的媒体，并快速查看近期项目。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "把首次发现时间和拍摄时间分开，按导入批次查看。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph120bd1b3b/27/ios/27"
+  },
+  {
+    "id": 15,
+    "category": "智能检索",
+    "name": "旅程",
+    "apple": "按旅行和地点聚合照片与视频，回看旅程。",
+    "state": "已有",
+    "plan": "看照片",
+    "luma": "精选集 → 旅程。点封面看目的地，点“看路线”逐站回看。可切换途中、全部，设置常住地，更正或手动建旅程。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph7cce5d7a2/27/ios/27",
+    "help": "trips"
+  },
+  {
+    "id": 16,
+    "category": "智能检索",
+    "name": "更多项目",
+    "apple": "查找票据、证件、二维码、手写、插图、最近编辑或共享的项目。在相应条件下恢复未正确入库的内容。",
+    "state": "部分",
+    "plan": "整理照片",
+    "luma": "精选集下方有已编辑、已评分、配对异常、相似、完全重复和最近删除。文稿和票据识别未提供。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph995007f21/27/ios/27",
+    "help": "collections"
+  },
+  {
+    "id": 17,
+    "category": "整理检索",
+    "name": "媒体分类",
+    "apple": "按实况、人像、全景、自拍、视频、电影效果、慢动作、延时、连拍、截屏、RAW 等浏览并调整顺序。",
+    "state": "已有",
+    "plan": "整理照片",
+    "luma": "在精选集中按实况、视频、截屏、静态照片等查看。有相机连拍标识时会出现连拍快照。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph8530ff6a2/27/ios/27",
+    "help": "collections"
+  },
+  {
+    "id": 18,
+    "category": "资料保护",
+    "name": "隐藏与最近删除",
+    "apple": "单张或多选后隐藏、恢复、删除或彻底删除。可锁定敏感集合，最近删除通常保留 30 天。",
+    "state": "部分",
+    "plan": "整理照片",
+    "luma": "精选集 → 最近删除。恢复到原位置，冲突时停止，永久删除需要另行确认。没有隐藏锁。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphb4defbde9/27/ios/27",
+    "help": "recovery"
+  },
+  {
+    "id": 19,
+    "category": "智能检索",
+    "name": "照片和视频搜索",
+    "apple": "检索日期、地点、商家、场景、事件、人物、宠物、画面文字和说明，使用建议或多人共享条件。",
+    "state": "已有",
+    "plan": "看照片",
+    "luma": "点放大镜或 Ctrl + F，输入文件名、说明、日期或分类词。可从当前范围切换到全部图库。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph392d77d5f/27/ios/27",
+    "help": "collections"
+  },
+  {
+    "id": 20,
+    "category": "回忆创作",
+    "name": "墙纸建议",
+    "apple": "根据合适的人物或宠物照片推荐墙纸，提供不同构图。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "可先提供按显示器或手机比例导出壁纸。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphdebc1050f/27/ios/27"
+  },
+  {
+    "id": 21,
+    "category": "回忆创作",
+    "name": "回忆",
+    "apple": "按故事、人物或场合呈现往日照片，可以收藏某段回忆。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "按旅程、同框人物、往年今日或年份整理成照片集。只收普通照片与实况照片，点开即可逐张翻看。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphd4f70e68f/27/ios/27"
+  },
+  {
+    "id": 22,
+    "category": "回忆创作",
+    "name": "播放回忆影片",
+    "apple": "从回忆、精选集或相簿播放编排好的短片。",
+    "state": "不纳入",
+    "plan": "尚未提供",
+    "luma": "流光回忆按照片网格浏览，不播放回忆影片。实况只占一格，可以单独点开看动态。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphee2ee53fe/27/ios/27"
+  },
+  {
+    "id": 23,
+    "category": "回忆创作",
+    "name": "管理和共享回忆",
+    "apple": "共享成片或部分素材，删除回忆，减少特定人物、地点或日期出现。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "可调整入选照片、设置封面或减少推荐。移除回忆只解除引用，保留原件和相簿。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph2af67b000/27/ios/27"
+  },
+  {
+    "id": 24,
+    "category": "回忆创作",
+    "name": "编辑回忆影片",
+    "apple": "编辑封面、标题、配乐、风格、素材、顺序、时长和转场。",
+    "state": "不纳入",
+    "plan": "尚未提供",
+    "luma": "回忆仅整理照片，不制作或导出影片。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph1a5832438/27/ios/27"
+  },
+  {
+    "id": 25,
+    "category": "回忆创作",
+    "name": "幻灯片",
+    "apple": "用多选素材或相簿生成可播放的幻灯片。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "支持全屏轮播，遇到实况可以自动播放。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph3c8f64e92/27/ios/27"
+  },
+  {
+    "id": 26,
+    "category": "整理检索",
+    "name": "自建相簿与文件夹",
+    "apple": "创建、命名、排序、筛选、整理相簿，设置封面、共享、删除或在文件夹中归类。",
+    "state": "已有",
+    "plan": "整理照片",
+    "luma": "精选集 → 我的相簿。加号建相簿，文件夹加号建嵌套文件夹。可改名和移动。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphc0fc668ab/27/ios/27",
+    "help": "albums"
+  },
+  {
+    "id": 27,
+    "category": "整理检索",
+    "name": "相簿成员",
+    "apple": "从图库或相簿多选、添加、移除和搜索项目，移除成员不影响图库原件。",
+    "state": "已有",
+    "plan": "整理照片",
+    "luma": "从大图或选择栏加入相簿。可跨来源引用同一照片，不重复复制。从相簿移除只解除引用。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphee7aff030/27/ios/27",
+    "help": "albums"
+  },
+  {
+    "id": 28,
+    "category": "整理检索",
+    "name": "相簿内排序",
+    "apple": "按条件筛选相簿、按时间或自定顺序排列。",
+    "state": "已有",
+    "plan": "整理照片",
+    "luma": "进入相簿，切换时间顺序或“自定顺序”后拖动。选择一项可设为封面。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph9463b0c24/27/ios/27",
+    "help": "albums"
+  },
+  {
+    "id": 29,
+    "category": "导入与分享",
+    "name": "共享和隐私选项",
+    "apple": "分享单张或多张，控制定位、格式和完整照片数据，使用邻近共享或保存他人的照片。",
+    "state": "部分",
+    "plan": "编辑与导出",
+    "luma": "点大图左下角导出副本。渲染副本可移除已有定位。未修改原片保留原始信息。没有云共享服务。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphf28f17237/27/ios/27",
+    "help": "export"
+  },
+  {
+    "id": 30,
+    "category": "导入与分享",
+    "name": "发送长视频",
+    "apple": "利用系统的近距离传输或大文件邮件方式分享。",
+    "state": "暂缓",
+    "plan": "尚未提供",
+    "luma": "在 Windows 上先支持打开目标目录与调用系统分享。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph1c81f302d/27/ios/27"
+  },
+  {
+    "id": 31,
+    "category": "家庭协作",
+    "name": "共享相簿",
+    "apple": "创建、接受邀请、查看、重命名或离开共享相簿。",
+    "state": "暂缓",
+    "plan": "尚未提供",
+    "luma": "优先考虑只读局域网浏览和离线相簿包，不要求注册服务。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph3d2676c9/27/ios/27"
+  },
+  {
+    "id": 32,
+    "category": "家庭协作",
+    "name": "共享权限",
+    "apple": "增删参与者，管理对方能否贡献照片。",
+    "state": "暂缓",
+    "plan": "尚未提供",
+    "luma": "当前使用者是单机个人，待家庭需求明确再引入权限模型。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/ipha8f8fc3c5/27/ios/27"
+  },
+  {
+    "id": 33,
+    "category": "家庭协作",
+    "name": "共享内容与互动",
+    "apple": "投稿、评论、回应、查看活动、筛选、保存到个人图库和移除内容。",
+    "state": "暂缓",
+    "plan": "尚未提供",
+    "luma": "远端互动与账号系统超出本机离线使用范围。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph10caf6f49/27/ios/27"
+  },
+  {
+    "id": 34,
+    "category": "家庭协作",
+    "name": "iCloud 共享图库",
+    "apple": "设置、加入、邀请成员、退出或解散共享图库。",
+    "state": "暂缓",
+    "plan": "尚未提供",
+    "luma": "不依赖 iCloud。可研究共享硬盘中的多个独立只读来源。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph28ac9ea81/27/ios/27"
+  },
+  {
+    "id": 35,
+    "category": "家庭协作",
+    "name": "共享图库操作",
+    "apple": "切换个人、共享或合并视图，协同修改，移入个人图库并管理容量。",
+    "state": "暂缓",
+    "plan": "尚未提供",
+    "luma": "先解决同一人多块硬盘的联合检索和副本冲突。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph1a6c849ab/27/ios/27"
+  },
+  {
+    "id": 36,
+    "category": "家庭协作",
+    "name": "共享图库供稿",
+    "apple": "手动选择、从相机直接添加，或基于所在位置、成员接近等条件给出共享建议。",
+    "state": "暂缓",
+    "plan": "尚未提供",
+    "luma": "不做被动上传，不收集实时位置。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphc6c5d25ce/27/ios/27"
+  },
+  {
+    "id": 37,
+    "category": "照片编辑",
+    "name": "光色、风格、滤镜和标记",
+    "apple": "自动增强、曝光、高光、阴影、对比度、亮度、黑点、色彩、清晰度、降噪与晕影。支持编辑摄影风格、滤镜、批量粘贴调整、文字和贴纸。",
+    "state": "部分",
+    "plan": "编辑与导出",
+    "luma": "大图按 E。调整提供 8 项光色，风格提供原片和 5 种本地预设。按住对比看原图。无 Apple 原生摄影风格或画笔。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphb08064d57/27/ios/27",
+    "help": "edit"
+  },
+  {
+    "id": 38,
+    "category": "照片编辑",
+    "name": "构图与几何校正",
+    "apple": "自由或按比例裁剪、旋转、翻转、拉直、透视校正，部分场景可自动校正。",
+    "state": "部分",
+    "plan": "编辑与导出",
+    "luma": "编辑 → 裁剪。自由裁剪、固定比例、旋转和水平翻转。暂无微角度与透视校正。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph0f3ebb1dd/27/ios/27",
+    "help": "edit"
+  },
+  {
+    "id": 39,
+    "category": "照片编辑",
+    "name": "撤销、重做、复原",
+    "apple": "逐步撤回或重做操作，完成后仍可退回原片。",
+    "state": "已有",
+    "plan": "编辑与导出",
+    "luma": "编辑时按 Ctrl + Z 撤销，Ctrl + Y 重做。完成后可复原原片，撤销历史不跨会话。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph2413db0ab/27/ios/27",
+    "help": "edit"
+  },
+  {
+    "id": 40,
+    "category": "视频编辑",
+    "name": "视频修剪、变速和音频",
+    "apple": "修剪两端，保存新剪辑，调整高帧率视频的慢放区间，部分机型支持空间录音混音。",
+    "state": "部分",
+    "plan": "编辑与导出",
+    "luma": "实况短片可拖两端修剪和静音。普通视频支持播放与定位，独立剪辑、变速和音频调整仍待开发。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph1d1344a2d/27/ios/27",
+    "help": "edit"
+  },
+  {
+    "id": 41,
+    "category": "视频编辑",
+    "name": "电影效果模式",
+    "apple": "开关电影效果，改变焦点主体、焦点时刻和景深，按原格式导出。",
+    "state": "暂缓",
+    "plan": "尚未提供",
+    "luma": "保留原视频及附件。先识别轨道，再评估焦点跟踪与深度数据兼容性。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph5e602f6d6/27/ios/27"
+  },
+  {
+    "id": 42,
+    "category": "实况照片",
+    "name": "实况、封面与效果",
+    "apple": "按住播放、更换封面、修剪首尾、静音、切换静态、循环、来回、长曝光或另存视频。",
+    "state": "已有",
+    "plan": "编辑与导出",
+    "luma": "打开 HEIC 或 MOV，自动核对实况另一半。实况编辑中可逐帧换封面、修剪与静音。循环与来回用于预览，长曝光可模拟导出。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphd8dbb3291/27/ios/27",
+    "help": "edit"
+  },
+  {
+    "id": 43,
+    "category": "照片编辑",
+    "name": "人像模式",
+    "apple": "对带景深信息的照片开关人像效果，调整光圈虚化、光效和对焦对象。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "优先探测 HEIC 深度辅助图，比较原生与推断景深。重新选帧不能假定原景深仍适用。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph310a9a220/27/ios/27"
+  },
+  {
+    "id": 44,
+    "category": "视频编辑",
+    "name": "提取单帧",
+    "apple": "将暂停的视频画面另存为静态照片。",
+    "state": "部分",
+    "plan": "编辑与导出",
+    "luma": "实况逐帧设封面后选“导出副本 → 静态照片”。普通视频单帧提取仍待开发。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/prpgpkjxvfn9/27/ios/27",
+    "help": "export"
+  },
+  {
+    "id": 45,
+    "category": "回忆创作",
+    "name": "主体贴纸",
+    "apple": "提取静态或动态主体，添加贴纸效果、保存和删除贴纸。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "先做透明背景 PNG 和动画 WebP 导出，不接入系统键盘。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph9b4106303/27/ios/27"
+  },
+  {
+    "id": 46,
+    "category": "导入与分享",
+    "name": "制作副本和拷贝",
+    "apple": "在图库内制作副本，把一项或多项复制到剪贴板供其他应用使用。",
+    "state": "部分",
+    "plan": "编辑与导出",
+    "luma": "Ctrl + S 打开导出副本。可另存编辑后的实况、JPEG、MP4，或复制未修改的原件和同名 AAE。原片副本逐文件校验。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph1d6b0a5cf/27/ios/27",
+    "help": "export"
+  },
+  {
+    "id": 47,
+    "category": "资料保护",
+    "name": "iCloud 原件与优化",
+    "apple": "同步图库、查看状态、手动同步、优化设备空间、下载原片和管理云容量。",
+    "state": "暂缓",
+    "plan": "尚未提供",
+    "luma": "这条路线采用移动硬盘和本机，只规划离线校验、第二副本和可见备份状态。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph961b96c4d/27/ios/27"
+  },
+  {
+    "id": 48,
+    "category": "回忆创作",
+    "name": "减少出现与隐藏推荐",
+    "apple": "减少特定人物等在精选内容中出现，控制节日回忆及特色推荐。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "在启用自动回忆之前，先允许用户排除人物、日期和文件夹。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph10a9dd2a1/27/ios/27"
+  },
+  {
+    "id": 49,
+    "category": "导入与分享",
+    "name": "相机与外置存储",
+    "apple": "从外部设备导入照片或视频，将未修改的原片导出到其他存储。",
+    "state": "部分",
+    "plan": "看照片",
+    "luma": "将单个文件或文件夹拖进窗口，也能用 Windows 打开方式选择流光。单件只浏览同层。手机目录需先复制到磁盘。暂无直接设备导入。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph480caa1f3/27/ios/27",
+    "help": "open"
+  },
+  {
+    "id": 50,
+    "category": "资料保护",
+    "name": "重复项目",
+    "apple": "识别重复照片和视频，合并时优先保留画质和相关数据。",
+    "state": "已有",
+    "plan": "整理照片",
+    "luma": "精选集 → 相似照片或完全重复。支持近拍、跨时间、全库内容校验、暂停与重试。相似不等于完全重复，普通视频不参与查重。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph1978d9c23/27/ios/27",
+    "help": "compare"
+  },
+  {
+    "id": 51,
+    "category": "导入与分享",
+    "name": "照片打印",
+    "apple": "选择单张或多张并通过系统打印。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "优先导出打印尺寸的高分辨率静态照片，再考虑调用打印服务。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph1ac0b04b/27/ios/27"
+  },
+  {
+    "id": 52,
+    "category": "智能检索",
+    "name": "实况文本",
+    "apple": "识别照片和暂停视频中的文字，可复制、翻译、打开网址和执行适用的快捷操作。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "先用离线中英文 OCR，搜索结果高亮文字框。识别结果留在本机。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph37fdd714b/27/ios/27"
+  },
+  {
+    "id": 53,
+    "category": "智能检索",
+    "name": "看图查询",
+    "apple": "识别画面中的动植物、地标等对象，查看与内容相关的信息。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "从离线标签与同类检索开始。联网查找需要另行选择。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph21c29a1cf/27/ios/27"
+  },
+  {
+    "id": 54,
+    "category": "照片编辑",
+    "name": "提取主体",
+    "apple": "从照片或暂停的视频分离主体，复制、分享或制成贴纸。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "先验证静态分割质量，再比较动态遮罩的边缘与闪烁。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphfe4809658/27/ios/27"
+  },
+  {
+    "id": 55,
+    "category": "照片编辑",
+    "name": "标记工具",
+    "apple": "绘画、文本框、签名、形状与贴纸。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "图层保存在本机，仅渲染到副本。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iphcdb1d0bc7/ios"
+  },
+  {
+    "id": 56,
+    "category": "照片编辑",
+    "name": "消除",
+    "apple": "在受支持的设备和系统配置下移除画面中的干扰物。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "先验证本机修复模型、来源标注及编辑可逆性。",
+    "source": "https://support.apple.com/zh-cn/121429"
+  },
+  {
+    "id": 57,
+    "category": "智能检索",
+    "name": "自然语言搜索与生成回忆",
+    "apple": "以自然语言找照片或描述想看的故事，让系统挑选并编排素材。可用性取决于苹果智能的设备、语言与地区要求。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "优先在本机用中文查找照片，可按人物、地点和日期浏览匹配的照片集。",
+    "source": "https://support.apple.com/zh-cn/127035"
+  },
+  {
+    "id": 58,
+    "category": "图库浏览",
+    "name": "连拍挑选",
+    "apple": "在一组连拍照片中选择需要保留的画面。",
+    "state": "已有",
+    "plan": "整理照片",
+    "luma": "精选集 → 连拍快照。也能在网格选 2 至 100 张并排比较。双击或按 Z 同步放大，1 或 2 选首选，K 也保留右图。",
+    "source": "https://support.apple.com/zh-hans/guide/iphone/ipha42c55cd0/ios",
+    "help": "compare"
+  },
+  {
+    "id": 59,
+    "category": "照片编辑",
+    "name": "摄影风格与采集格式",
+    "apple": "兼容设备在符合拍摄格式的条件下，可再次调整色调、颜色等摄影风格参数。",
+    "state": "暂缓",
+    "plan": "尚未提供",
+    "luma": "本地调色预设与苹果原生参数分开，优先识别和保留相关辅助数据。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph629d2cd37/27/ios/27"
+  },
+  {
+    "id": 60,
+    "category": "回忆创作",
+    "name": "待机照片展示",
+    "apple": "在系统待机显示中选择照片集合轮播。",
+    "state": "候选",
+    "plan": "尚未提供",
+    "luma": "可选实现 Windows 全屏相框，不接管系统锁屏。",
+    "source": "https://support.apple.com/zh-cn/guide/iphone/iph878d77632/27/ios/27"
+  }
+]
+
+const q=document.querySelector('input'),fields=[...document.querySelectorAll('select')],box=document.querySelector('#list')
+function render(){
+ let list=features.filter(a=>fields.every(x=>!x.value||x.value===a[x.id])&&q.value.toLowerCase().trim().split(/\s+/).every(v=>Object.values(a).join(' ').toLowerCase().includes(v)))
+ document.querySelector('.summary').textContent='显示 '+list.length+' / '+features.length+' 个主题'
+ box.innerHTML=list.map(a=>`<div class="tr"><div><small>${String(a.id).padStart(2,'0')}　${a.category}</small><h3>${a.name}</h3></div><p>${a.apple}</p><div><span class="tag ${a.state==='已有'?'yes':a.state==='部分'?'some':['暂缓','不纳入'].includes(a.state)?'hold':''}">${a.state}</span><span class="tag hold">${a.plan}</span><p>${a.luma}</p>${a.help?'<a class="how" href="使用说明.html#'+a.help+'">查看操作步骤 →</a>':''}</div><a href="${a.source}" rel="noreferrer" target="_blank">Apple ↗</a></div>`).join('')||'<p style="padding:24px">没有符合条件的功能，试试清除筛选。</p>'
+}
+function reset(){fields.forEach(x=>x.value='');q.value='';render()}
+fields.forEach(x=>{[...new Set(features.map(a=>a[x.id]))].sort().forEach(v=>x.add(new Option(v,v)));x.onchange=render})
+q.oninput=render;document.querySelector('.reset').onclick=reset
+document.querySelectorAll('button[data-go]').forEach(el=>el.onclick=()=>{reset();document.querySelector('#plan').value=el.dataset.go;render();document.querySelector('#inventory').scrollIntoView({behavior:'smooth'})})
+render()
+</script></body></html>
+

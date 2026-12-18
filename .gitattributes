@@ -1,0 +1,15 @@
+# Avoid line-ending changes in offline data and media.
+*.luma binary
+*.gz binary
+*.ico binary
+*.png binary
+*.webp binary
+LICENSE text eol=lf
+*.md text eol=lf
+*.jpg binary
+*.JPG binary
+*.HEIC binary
+*.MOV binary
+# Preserve upstream notices verbatim, including their original whitespace.
+docs/licenses/*.txt -text -whitespace
+guide/licenses/*.txt -text -whitespace

@@ -1,0 +1,508 @@
+.journeys-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(#191a20, #111114 48%);
+}
+.journey-toolbar {
+  padding: 18px 2.4vw 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+.journey-toolbar .geo-search {
+  min-width: 280px;
+}
+.journey-toolbar > .clean-pages {
+  margin-left: auto;
+}
+.journey-scroll {
+  padding: 18px 2.4vw;
+}
+.journey-scroll .geo-intro {
+  text-align: center;
+  align-items: center;
+  margin: 5vh auto 0;
+}
+.journey-deck {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(370px, 100%), 1fr));
+  grid-auto-rows: max-content;
+}
+.journey-deck:has(> .journey-card:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1360px;
+}
+.journey-card {
+  display: block;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #222328;
+  text-align: left;
+  box-shadow:
+    0 4px 15px #0002,
+    inset 0 0 0 1px #ffffff08;
+}
+.journey-card:hover {
+  background: #2a2b31;
+}
+.trip-cover {
+  display: block;
+  text-align: left;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+  aspect-ratio: 1.8;
+  width: 100%;
+  overflow: hidden;
+}
+.trip-tag {
+  position: absolute;
+  left: 15px;
+  top: 14px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+  border-radius: 20px;
+  background: #101318aa;
+  box-shadow: 0 1px 6px #0002;
+  backdrop-filter: blur(16px);
+}
+.trip-tag.personal {
+  background: #17415cd4;
+}
+.trip-cover > div:last-child {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 18px 20px;
+  background: linear-gradient(transparent 26%, #08091112 39%, #090b13db 100%);
+  text-shadow: 0 1px 4px #0005;
+}
+.trip-cover strong {
+  font-size: 23px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trip-cover > div:last-child span,
+.trip-facts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.trip-facts {
+  color: #c7c7d1;
+  padding: 0 11px;
+  gap: 5px;
+  justify-content: space-between;
+  min-height: 48px;
+}
+.trip-facts button {
+  min-height: 38px;
+  padding-inline: 8px;
+  border-radius: 12px;
+}
+.trip-facts button:hover {
+  background: #ffffff0d;
+  color: white;
+}
+.trip-facts .trip-route {
+  color: var(--sky);
+  gap: 5px;
+}
+.trip-items {
+  min-width: 0;
+  overflow: hidden;
+}
+.trip-items small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.travel-base {
+  color: #95cdbc;
+  font-size: 12px;
+  gap: 6px;
+  margin-left: 6px;
+  padding: 8px 9px;
+  border-radius: 14px;
+}
+.travel-base:hover {
+  background: #8ee4cd0b;
+}
+.trip-album-bar {
+  font-size: 14px;
+  color: #cbcbd3;
+}
+.trip-album-bar > svg {
+  color: #79bcff;
+}
+.trip-album-bar .mini {
+  color: #86c6ff;
+}
+.journey-deck:has(> .journey-card:only-child) {
+  grid-template-columns: minmax(0, min(770px, 100%));
+}
+@media (max-width: 930px) {
+  .journey-toolbar {
+    gap: 8px;
+  }
+  .journey-toolbar .geo-search {
+    min-width: 205px;
+  }
+  .places .geo-bar .geo-manage small {
+    display: none;
+  }
+}
+.journey-scroll > .geo-note {
+  margin-top: 20px;
+}
+.trip-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.trip-organize {
+  color: var(--sky);
+  gap: 4px;
+  font-size: 12px;
+  padding: 5px 8px;
+  background: #72bcff11;
+  border-radius: 14px;
+}
+.trip-organize:hover {
+  background: #72bcff23;
+}
+.trip-organize[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.trip-name {
+  overflow-wrap: anywhere;
+  font-weight: 650;
+  font-size: 23px;
+  line-height: 1.42;
+  margin-top: 5px;
+}
+@media (max-height: 730px) {
+  .on-trip .trip-name {
+    margin-top: 0;
+    font-size: 20px;
+  }
+  .on-trip .trip-summary {
+    margin-block: 2px 6px;
+  }
+  .on-trip .open-geo-photos {
+    min-height: 33px;
+    margin-bottom: 3px;
+  }
+}
+.trip-name + .geo-note {
+  margin: 4px 0 14px;
+}
+.trip-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.trip-tools button.mini {
+  font-size: 12px;
+  height: 31px;
+  padding: 0 11px;
+  gap: 5px;
+}
+.trip-tools .trip-reset {
+  color: var(--sub);
+  background: transparent;
+}
+.geo-stops {
+  margin-top: 10px;
+}
+.day-toggle {
+  margin-bottom: 12px;
+}
+.day-toggle button {
+  flex: 1;
+}
+.trip-day .geo-row-heading {
+  margin: 6px 0 0;
+}
+.trip-day .geo-row-heading .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+.trip-day .geo-note {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.geo-stops .geo-note {
+  margin: 2px 0 14px;
+}
+.route-toolbar,
+.route-mode,
+.route-step,
+.route-date {
+  display: flex;
+  align-items: center;
+}
+.route-toolbar {
+  flex: none;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 9px 12px;
+  background: #1b1c21;
+  border-bottom: 1px solid var(--edge);
+  font-size: 12px;
+  color: var(--sub);
+}
+.route-mode {
+  gap: 1px;
+}
+.route-mode button {
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.route-mode button[aria-pressed='true'] {
+  color: var(--sky);
+  background: #389fff1f;
+  font-weight: 600;
+}
+.route-step .icon-btn {
+  width: 25px;
+  height: 26px;
+}
+.route-step .route-all {
+  min-width: 42px;
+  height: 25px;
+  color: #e4e5e9;
+  font-variant-numeric: tabular-nums;
+}
+.route-mode button:hover,
+.route-step .route-all:hover {
+  color: var(--sky);
+}
+.geo-stops .route-hint {
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.route-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ced0d8;
+  gap: 12px;
+  margin: 14px 0 9px;
+}
+.route-date::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--edge);
+}
+.route-visit:first-of-type .route-date {
+  margin-top: 8px;
+}
+.geo-stop {
+  position: relative;
+  scroll-margin: 56px 0 10px;
+}
+.new-date .geo-stop {
+  scroll-margin-top: 84px;
+}
+.geo-stop-head {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 9px;
+}
+.geo-stop-head strong {
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.geo-stop-head small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c4c8d3;
+  margin-top: 2px;
+}
+.geo-stop-head svg {
+  color: var(--sub);
+  margin-left: auto;
+}
+.geo-stop-head span {
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  padding: 0 4px;
+  flex-shrink: 0;
+  height: 25px;
+  color: #f4ba80;
+  font-size: 13px;
+  font-weight: 600;
+  background: #f1a66120;
+  border-radius: 15px;
+}
+.geo-stop.active .geo-stop-head span {
+  background: #f1a661;
+  color: #251609;
+}
+.geo-stop:hover .geo-stop-head,
+.geo-stop.active .geo-stop-head,
+.geo-stop.active .geo-stop-head svg {
+  color: var(--sky);
+}
+.geo-stop-desc {
+  margin: 4px 0 4px 12px;
+  padding: 0 0 3px 21px;
+  border-left: 1px solid #ffffff1a;
+}
+.geo-stop-desc .geo-link {
+  font-size: 12px;
+  color: var(--sub);
+}
+.geo-stop.active .geo-stop-desc {
+  border-color: #f1a66188;
+}
+.geo-stop-desc .revisit {
+  display: flex;
+  min-height: 20px;
+  color: #efba87;
+}
+.geo-stop-desc .stop-photos {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 2px 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+.stop-photos span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--sky);
+  white-space: nowrap;
+}
+.route-unknown .geo-link {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1080px) {
+  .route-mode button {
+    padding: 6px 5px;
+  }
+  .route-step .icon-btn {
+    width: 22px;
+  }
+}
+.geo-dialog.trip-editor {
+  width: min(520px, 92vw);
+}
+.geo-dialog.trip-editor.wide {
+  width: min(780px, 92vw);
+}
+.geo-fields {
+  display: flex;
+  gap: 14px;
+  margin: 16px 0;
+}
+.geo-fields label {
+  font-size: 13px;
+  color: #c7c7d4;
+  flex: 1;
+  min-width: 0;
+}
+.geo-fields input {
+  display: block;
+  margin-top: 6px;
+  border: 1px solid #ffffff12;
+  border-radius: 11px;
+  width: 100%;
+  background: #121216a8;
+  padding: 9px 12px;
+  font-size: 15px;
+  color: white;
+}
+.geo-pick-top {
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.geo-pick-top .geo-search {
+  flex: 1;
+  max-width: 335px;
+}
+.geo-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+.geo-picker .geo-print {
+  width: 100%;
+  border-radius: 12px;
+  aspect-ratio: 0.92;
+}
+.geo-picker .geo-print[aria-pressed='true'] {
+  outline: 2px solid var(--blue);
+}
+.geo-picker i {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #007eff;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #fff;
+}
+.geo-picker small {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 4px 6px;
+  color: white;
+  background: linear-gradient(transparent, #000b);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+.geo-picker p {
+  grid-column: 1/-1;
+}
+.geo-merge-list {
+  max-height: 34vh;
+  overflow-y: auto;
+}
+.geo-merge-list .place-result {
+  gap: 11px;
+}
+@media (max-height: 730px) {
+  .trip-editor.panel {
+    padding: 17px 22px;
+  }
+  .trip-editor p {
+    margin: 6px 0;
+  }
+  .geo-fields {
+    margin: 8px 0;
+  }
+  .geo-picker .geo-print {
+    aspect-ratio: 1.22;
+  }
+  .trip-editor .geo-dialog-actions {
+    margin-top: 12px;
+  }
+  .journey-scroll .geo-intro {
+    margin-top: 0;
+  }
+}

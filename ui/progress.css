@@ -1,0 +1,227 @@
+.index-head,
+.index-meter > div,
+.index-status,
+.index-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.index-head {
+  padding: 18px 2.5vw;
+  background: #141417;
+  justify-content: space-between;
+  gap: 4vw;
+}
+.index-title {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 29vw;
+  min-width: 0;
+}
+.index-title h1 {
+  font-size: 29px;
+}
+.index-title small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--secondary);
+  font-size: 13px;
+}
+.index-meter {
+  flex: 1;
+  max-width: 610px;
+  min-width: 280px;
+}
+.index-meter > div {
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+.index-meter strong {
+  font-weight: 560;
+}
+.index-meter span {
+  color: #b6b6c2;
+  font-variant-numeric: tabular-nums;
+}
+.index-meter progress {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--blue);
+}
+.index-head .secondary {
+  padding-inline: 16px;
+  min-height: 36px;
+  font-size: 14px;
+}
+.index-status {
+  font-size: 13px;
+  color: #9bcdff;
+  padding: 10px 2.5vw 13px;
+  background: #181e27;
+}
+.index-status span {
+  color: #aab8c9;
+  line-height: 1.5;
+}
+.index-status small {
+  margin-left: auto;
+  white-space: nowrap;
+  color: #aab8c9;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.index-readonly {
+  margin: auto;
+  color: #a9adb7;
+  font-size: 14px;
+}
+.index-toggle {
+  color: #93ccff;
+}
+.match-estimate {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  border: 1px solid #ffffff0e;
+  border-radius: 18px;
+  background: #1b1b20;
+  margin: 9px 0 6px;
+  padding: 15px 8px;
+}
+.match-estimate span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 122px;
+  color: #afb0bd;
+  font-size: 13px;
+}
+.match-estimate span + span {
+  border-left: 1px solid #ffffff12;
+}
+.match-estimate strong {
+  font-size: 22px;
+  line-height: 1.2;
+  color: white;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.match-estimate span:nth-child(2) strong {
+  color: #87dabb;
+}
+.match-estimate span:nth-child(3) strong {
+  color: #88c3ff;
+}
+.start-analysis {
+  margin-top: 12px;
+  gap: 12px;
+}
+.sets-page .start-analysis .primary {
+  margin-top: 0;
+}
+.sets-page .clean-row .request-all {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.sets-page .clean-note strong {
+  flex-shrink: 0;
+}
+.sets-page .clean-empty {
+  justify-content: safe center;
+}
+.background-match {
+  padding: 6px 15px;
+  gap: 16px;
+}
+.background-match .mini {
+  height: 28px;
+  color: #94ccff;
+}
+.unread-note {
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.unread-note .mini {
+  color: #a7d4ff;
+}
+.locate-unread {
+  width: 100%;
+  padding: 13px 16px;
+  gap: 8px;
+  font-size: 13px;
+  text-align: left;
+  color: var(--blue);
+}
+.locate-unread > span {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 5px;
+}
+.locate-unread strong,
+.locate-unread small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.locate-unread strong {
+  color: #f0f1f4;
+  font-size: 15px;
+}
+.locate-unread small {
+  color: #a6a8af;
+  font-size: 12px;
+}
+.locate-unread:hover {
+  background: #ffffff12;
+}
+.background-match.paused-match {
+  background: #27241d;
+  color: #ffdc8b;
+}
+.background-match.paused-match .mini {
+  color: #ffdc8b;
+}
+.sets-page .progress-card {
+  flex-shrink: 0;
+}
+@media (max-height: 720px) {
+  .sets-page .match-estimate {
+    padding: 10px 5px;
+    margin: 3px auto;
+  }
+  .sets-page .match-estimate strong {
+    font-size: 19px;
+  }
+  .sets-page .start-analysis {
+    margin-top: 4px;
+  }
+  .sets-page .clean-empty {
+    gap: 7px;
+  }
+  .sets-page .progress-card {
+    padding: 15px;
+    gap: 8px;
+  }
+}
+@media (max-width: 950px) {
+  .index-head {
+    gap: 15px;
+    padding: 12px 18px;
+  }
+  .index-head .buttons {
+    gap: 4px;
+  }
+  .index-meter {
+    max-width: 45vw;
+  }
+  .index-status {
+    padding: 8px 18px;
+    font-size: 12px;
+  }
+}

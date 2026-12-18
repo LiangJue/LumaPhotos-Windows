@@ -1,0 +1,78 @@
+流光相册 0.5.6 ｜ 体验素材、参考资料与组件
+2026-12-18　Windows x64 开源版
+
+样张的中文文件名、拍摄日期、配对信息和体验图库地图中的模拟地点均为演示数据。原始来源不参与也不背书本程序。
+
+离线地图和地名
+Made with Natural Earth. Free vector and raster map data at naturalearthdata.com.
+Natural Earth 1:10m 公共领域数据，选取陆地、水系、城市、道路、界线和地名，经过筛选、局部简称调整、投影、分级和矢量切片。
+https://www.naturalearthdata.com/
+https://www.naturalearthdata.com/about/terms-of-use/
+
+GeoNames geographical database © GeoNames contributors, licensed under CC BY 4.0.
+使用 cities1000 以及 CN、HK、MO、TW、CA 公开数据。对地名和经纬度进行了筛选、合并、译名匹配、舍入、分级和空间索引。地名可能缺漏或过时。GeoNames 没有参与本程序开发。
+https://www.geonames.org/
+https://www.geonames.org/export/
+https://download.geonames.org/export/dump/
+https://creativecommons.org/licenses/by/4.0/
+源码包中的 docs/atlas.json 记录输入文件网址、版本（如有）和 SHA-256，scripts/build_atlas.py 及 scripts/build_atlas.mjs 记录数据处理过程。随附地图不含用户图库或私人定位。运行时不需要连接这些网站。
+
+城市归属与途经点参考
+使用 GeoNames（CC BY 4.0）部分区域地名、行政关联和铁路站点生成精简层，并按城市归并。区划名称另参考开源项目 Administrative-divisions-of-China 的 2023 年统计用区划名称表，原项目许可见 licenses/Administrative-divisions-of-China.txt。使用 pypinyin 0.55.0 在制图时匹配部分街镇拼音。
+https://github.com/modood/Administrative-divisions-of-China
+https://github.com/mozillazg/python-pinyin
+
+机场点位来自 OurAirports 的公共领域数据，选取部分公共机场，经筛选、舍入，仅用于本机估计转乘。数据更新和覆盖程度可能影响结果。
+https://ourairports.com/data/
+原始数据地址与摘要见源码包 docs/localities.json 和 docs/atlas.json。scripts/build_localities.py 生成城市与交通参考，scripts/build_route_names.py 筛选、匹配和分格保存部分区县和街镇参考点。预生成的 localities.gz 与 route-names.luma 只包含公开地理数据。地名依据附近的区域中心估算，不代表确切地址。
+
+地图界面由 Leaflet 1.9.4 绘制，BSD 2-Clause 许可见 licenses/leaflet.txt。
+https://leafletjs.com/
+可选制图工具为 pyshp 2.3.1 和 geojson-vt 4.0.2，日常使用和构建程序无需安装这两项。
+
+花开
+MDN shared-assets，flower.mp4，使用片段并生成实况封面
+https://github.com/mdn/shared-assets/blob/main/videos/flower.mp4
+https://github.com/mdn/shared-assets/blob/main/LICENSE.md
+与 MDN 的 CC0 视频示例原文件一致，见 https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html
+
+南极光、入夜
+Aurora Australis as seen from ISS
+Earth Science and Remote Sensing Unit, NASA Johnson Space Center
+https://svs.gsfc.nasa.gov/31281/
+来自同一片段的不同时间段，裁切、压缩与重新配对。
+
+切尔西、午后的咖啡、宇航员、深空、发射
+scikit-image 样本数据，经过格式转换与重新标记
+Chelsea the cat — Stefan van der Walt
+Coffee cup — Rachel Michetti
+Eileen Collins — NASA
+Hubble eXtreme Deep Field — NASA, ESA and the HUDF09 team
+Rocket launch — SpaceX
+https://scikit-image.org/docs/0.24.x/api/skimage.data.html
+https://github.com/scikit-image/scikit-image/tree/v0.24.0/skimage/data
+
+研究及测试
+Apple《iPhone 使用手册》中文“照片”及相关功能页面，每项原文链接见功能地图。
+https://support.apple.com/zh-cn/guide/iphone/iphc259d0ac7/27/ios/27
+Apple 的 Live Photo 元数据与原片传输说明
+https://developer.apple.com/documentation/avfoundation/avcapturephotosettings/livephotomoviemetadata
+https://support.apple.com/zh-cn/116944
+两个公开的 iPhone 测试样本用来核对时间轴、配对和方向，不随程序分发。
+https://github.com/Hiwoniu/live-photos/tree/master/iOSSpike/LivePhotoSpike/Resources
+https://github.com/thun888/LivePhoto/tree/main/images
+
+程序组件
+Windows 桌面界面使用 WebView2、pywebview、React、Lucide、TanStack Virtual。媒体处理使用 Pillow、pillow-heif、libheif、x265、libde265、piexif 和 FFmpeg。索引与进程内接口使用 SQLite、Flask 与 Waitress。程序未接入图库云同步功能。许可证文本见 licenses 子目录。
+
+FFmpeg 为 imageio-ffmpeg 提供的独立、未修改的构建，使用包括 GPL 组件的构建选项。FFmpeg、libheif、x265 和 libde265 分别受其上游许可约束。构建参数、组件版本与校验值见 licenses/codec-sources.txt。自有代码许可见 LICENSE。第三方授权和仍须确认的事项详见 THIRD_PARTY.md。
+https://github.com/imageio/imageio-ffmpeg
+https://www.gyan.dev/ffmpeg/builds/
+https://ffmpeg.org/download.html
+https://github.com/strukturag/libheif
+https://github.com/bigcat88/pillow_heif
+https://www.videolan.org/developers/x265.html
+https://github.com/strukturag/libde265
+
+本项目为独立开发，不隶属 Apple。iPhone、Apple 与 Live Photos 等名称归相应权利人所有。
+

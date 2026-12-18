@@ -1,0 +1,37 @@
+[
+  {
+    "file": "map-data/regions/CN.zip",
+    "url": "https://download.geonames.org/export/dump/CN.zip",
+    "sha256": "38d5ce6b91bfd3828408c6539f2aa9d7b9c8b06c34f82eefd05e913251c9065f"
+  },
+  {
+    "file": "map-data/regions/HK.zip",
+    "url": "https://download.geonames.org/export/dump/HK.zip",
+    "sha256": "e1d2b951ff73071c0d8cac9ea19a444f8adba0634231076b433735a8ef19f395"
+  },
+  {
+    "file": "map-data/regions/MO.zip",
+    "url": "https://download.geonames.org/export/dump/MO.zip",
+    "sha256": "598c75cf6c03bf78f6c94944789f5af4fc622d639d56bc0c2c94dce4faa81b9d"
+  },
+  {
+    "file": "map-data/regions/TW.zip",
+    "url": "https://download.geonames.org/export/dump/TW.zip",
+    "sha256": "caf146fd72e2801980ca6b08c2c2fa7846c93669d902e5b7fc0def597cbca4c3"
+  },
+  {
+    "file": "travel-052/JP.zip",
+    "url": "https://download.geonames.org/export/dump/JP.zip",
+    "sha256": "25f7fd6515c75c98da4e58a6d03f3f76995edb0931416b4c0c476cb3eb304553"
+  },
+  {
+    "file": "travel-052/pcas-code.json",
+    "url": "https://raw.githubusercontent.com/modood/Administrative-divisions-of-China/master/dist/pcas-code.json",
+    "sha256": "eaec154ce55f9683fbae09a21cea7d8523e4074f323602cf92b6840611139c5b"
+  },
+  {
+    "file": "travel-052/airports.csv",
+    "url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+    "sha256": "59d6dd5e2caf6c7fe6ef44d7d61b2d8f5d98698cf3f9879437e55631a95b262e"
+  }
+]
