@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  Windows 10/11 · 64 位 · 115 MB · <a href="README.en.md">English</a><br>
-  <sub>完整解压后，双击「流光相册.exe」就能用。</sub>
+  Windows 10/11 · 64 位 · <a href="README.en.md">English</a><br>
+  <sub>115 MB · 完整解压后双击「流光相册.exe」</sub>
 </p>
 
 <br>

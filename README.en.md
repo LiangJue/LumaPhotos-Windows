@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  Windows 10/11 · 64-bit · 115 MB · <a href="README.md">中文</a><br>
-  <sub>Extract the ZIP and double-click 流光相册.exe.<br>The app is free and in Simplified Chinese.</sub>
+  Windows 10/11 · 64-bit · <a href="README.md">中文</a><br>
+  <sub>Extract the 115 MB ZIP and open 流光相册.exe.<br>The app is free and in Simplified Chinese.</sub>
 </p>
 
 <br>
