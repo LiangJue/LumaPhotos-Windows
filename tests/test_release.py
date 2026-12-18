@@ -117,4 +117,9 @@ def test_release_documents_and_version():
     assert {"LICENSE", "THIRD_PARTY.md", "PRIVACY.md", "SECURITY.md", "requirements-build.txt"} <= files
     for filename in ("main.py", "scripts/version.rc", "ui/menus.tsx", "guide/使用说明.html", "README.md"):
         assert release.version in (release.base / filename).read_text("utf8")
-    assert "GPL-2.0-or-later" in (release.base / "README.md").read_text("utf8")
+    assert "GPL-2.0-or-later" in (release.base / "CONTRIBUTING.md").read_text("utf8")
+    assert json.loads((release.base / "package.json").read_text("utf8"))["license"] == "GPL-2.0-or-later"
+    for name in ("README.md", "README.en.md"):
+        intro = (release.base / name).read_text("utf8")
+        assert f"/releases/download/v{release.version}/{release.label}-Windows-x64.zip" in intro
+        assert "npm.cmd" not in intro and "pip install" not in intro

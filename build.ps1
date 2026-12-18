@@ -4,7 +4,7 @@ $env:PYTHONUTF8 = '1'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $python)) {
-    throw 'Create the local Python 3.12 environment first. See README.md.'
+    throw 'Create the local Python 3.12 environment first. See CONTRIBUTING.md.'
 }
 function Invoke-LumaBuildStep {
     param([string]$FilePath,[string[]]$StepArguments)

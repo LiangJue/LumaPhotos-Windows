@@ -34,6 +34,9 @@ Made with Natural Earth. [Natural Earth](https://www.naturalearthdata.com/about/
 
 ## 演示与练习素材
 
+README 展示图取自项目作者的日本旅行影像及流光相册发布片。实况演示为静音节选，地图虚线用于演示停留点顺序。照片和动态片段仅用于本项目展示，自有代码的许可不授予这些摄影作品的独立使用权。展示图保存在 GitHub 仓库的展示目录，不写入用户图库，也不随 Windows 程序分发。下载图标采用 Lucide，地图署名见上文。
+
+
 - [MDN 花开示例](https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html)的 CC0 视频与 [shared-assets 原文件](https://github.com/mdn/shared-assets/blob/main/videos/flower.mp4)内容匹配。截取片段、抽帧、转码并重新配对。
 - [Aurora Australis as seen from ISS](https://svs.gsfc.nasa.gov/31281/)，Earth Science and Remote Sensing Unit, NASA Johnson Space Center。演示用的南极光和入夜来自同一资料的不同片段。
 - [scikit-image 0.24 示例](https://scikit-image.org/docs/0.24.x/api/skimage.data.html)包括 Stefan van der Walt 的 Chelsea、Rachel Michetti 的 Coffee（CC0）、NASA 的 Eileen Collins、NASA / ESA / HUDF09 团队的 Hubble eXtreme Deep Field、SpaceX 的 DSCOVR 发射照片。练习库与说明沿用上述素材和本程序合成示例。详见 [NASA 媒体规则](https://www.nasa.gov/nasa-brand-center/images-and-media/)，尤其是第三方权利、人物与商业推广限制。

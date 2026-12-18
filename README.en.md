@@ -1,37 +1,83 @@
-# Luma Photos for Windows
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/mobile-en.webp">
+    <img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/cover-en.webp" width="100%" alt="Luma Photos · Your iPhone Live Photos, now on Windows.">
+  </picture>
+</p>
 
-**Windows x64 · 0.5.6 · Free and open source** · [中文说明](README.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
+<p align="center">
+  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Windows-x64.zip"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/download-en.png" width="238" alt="Download Luma Photos for Windows"></a>
+</p>
 
-Browse iPhone originals from a Windows folder or external drive. Open either part of a Live Photo, play it, change the key frame, trim the clip, or adjust color and composition. Luma also supports multiple folders, albums, side-by-side comparison, a recovery area and offline trip maps. The interface is in Simplified Chinese.
+<p align="center">
+  Windows 10 / 11 · 64-bit · 115 MB · <a href="README.md">简体中文</a><br>
+  <sub>Free to use. Extract the entire ZIP and double-click 流光相册.exe. The app is in Simplified Chinese.</sub>
+</p>
 
-**[Download for Windows x64 · 115 MB](https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Windows-x64.zip)** · [Release notes](https://github.com/LiangJue/LumaPhotos-Windows/releases/tag/v0.5.6) · [SHA-256](https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-SHA256.txt)
+<br>
 
-## Run the portable app
+<h3 align="center">Press and hold. The train is moving again.</h3>
 
-1. Extract the entire Windows x64 ZIP to a new folder. Keep `_internal` beside `流光相册.exe` and double-click the executable. This build is unsigned.
-2. Select **体验实况照片** to try a sample. Use **打开文件** to open a file or **打开文件夹** for a library. Ctrl-select multiple independent folders. Keep the photo and the matching MOV together.
-3. **完成** saves adjustments on this PC. **导出副本** writes an independent copy to a new folder. **最近删除** moves confirmed originals into a recovery directory on the source drive. Keep a separate backup.
+<p align="center">
+  Luma pairs each iPhone photo with its matching motion clip on your PC.<br>
+  Hover to preview it, or open the photo and hold to watch the trees rush past.
+</p>
 
-The package includes the codecs, maps, practice library and documentation. No Python, Node.js, account or photo upload is required for normal use. The [Microsoft Edge WebView2 Runtime](https://learn.microsoft.com/microsoft-edge/webview2/concepts/distribution) must be present. Windows 11 normally includes it.
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/train-still.webp">
+    <img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/train-live.webp" width="100%" alt="Railway tracks in Osaka, a moving Live Photo of the view from a train in Kyoto, and koi among lily pads.">
+  </picture>
+</p>
 
-Luma uses existing files on disk. Copy phone originals first. Edited Live Photos are rendered in SDR. Native iPhone round-trip editing, HDR, depth and Apple's editing history are not guaranteed. Preserve both the original files and the local library before moving to a new PC.
+<br>
 
-## Develop
+<h3 align="center">Pick the moment that feels right.</h3>
 
-Use 64-bit CPython 3.12 and Node.js 24 on Windows. Start in a clean checkout. The Python lock files select the Windows x64 wheels used for this release. The source-only proxy-tools dependency builds with the pinned tools.
+<p align="center">
+  Find the frame where the wave breaks and make it your key photo.<br>
+  Trim the clip, crop or adjust color across both parts, and revert whenever you like.
+</p>
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --require-hashes --no-deps -r requirements-build.txt
-.\.venv\Scripts\python.exe -m pip install --require-hashes --no-deps --no-build-isolation -r requirements.txt
-.\.venv\Scripts\python.exe -m pip check
-npm.cmd ci --ignore-scripts
-npm.cmd run build
-.\.venv\Scripts\python.exe -m scripts.make_docs
-.\.venv\Scripts\python.exe -m pytest -q tests
-.\.venv\Scripts\python.exe main.py --demo
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/editor.webp" width="100%" alt="Previewing color styles on a photo of the rocky coast of Wakayama in Luma Photos.">
+</p>
 
-The [Chinese guide](README.md) lists the desktop tests and optional external fixtures. [Contributions](CONTRIBUTING.md) should include a focused regression test and use only synthetic or cleared sample media.
+<br>
 
-Original code and documentation are licensed under the [GNU GPL version 2 or later](LICENSE), SPDX `GPL-2.0-or-later`. Separate notices apply to [third-party code, maps and samples](THIRD_PARTY.md). No endorsement by Apple, Microsoft or any material provider is implied.
+<h3 align="center">A whole coastline in one album.</h3>
+
+<p align="center">
+  Browse photos from your PC and external drives together.<br>
+  Zoom in side by side and add your favorites to an album without copying the originals.
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/album.webp" width="100%" alt="Six coastal Live Photos in a single album, with the original files still in place.">
+</p>
+
+<br>
+
+<h3 align="center">A solo trip through Japan</h3>
+
+<p align="center">
+  From a station in Osaka to a Kyoto garden and the coast of Wakayama.<br>
+  Open any of the 24 stops on the offline map to revisit the photos from that day.
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/route.webp" width="100%" alt="The offline trip map groups photos by place. The dotted line illustrates the order of the stops in Japan.">
+</p>
+
+<br>
+
+<h3 align="center">Your photos stay with you.</h3>
+
+<p align="center">
+  Browse, edit and revisit trips offline. No account or upload required.<br>
+  When you want to share, export a copy with the photo and its motion together.
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Windows-x64.zip">Download Luma Photos for free</a></strong>
+</p>
