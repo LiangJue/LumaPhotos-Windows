@@ -10,17 +10,17 @@
 </p>
 
 <p align="center">
-  Windows 10 / 11 · 64-bit · 115 MB · <a href="README.md">简体中文</a><br>
-  <sub>Free to use. Extract the entire ZIP and double-click 流光相册.exe. The app is in Simplified Chinese.</sub>
+  Windows 10/11 · 64-bit · 115 MB · <a href="README.md">中文</a><br>
+  <sub>Extract the ZIP and double-click 流光相册.exe.<br>The app is free and in Simplified Chinese.</sub>
 </p>
 
 <br>
 
-<h3 align="center">Press and hold. The train is moving again.</h3>
+<h3 align="center">Press and hold. Off we go.</h3>
 
 <p align="center">
-  Luma pairs each iPhone photo with its matching motion clip on your PC.<br>
-  Hover to preview it, or open the photo and hold to watch the trees rush past.
+  Luma pairs each photo with its matching clip.<br>
+  Hover for a preview, or open the photo and hold to watch the trees rush past.
 </p>
 
 <p align="center">
@@ -32,11 +32,12 @@
 
 <br>
 
-<h3 align="center">Pick the moment that feels right.</h3>
+<h3 align="center">Choose your key photo.</h3>
 
 <p align="center">
-  Find the frame where the wave breaks and make it your key photo.<br>
-  Trim the clip, crop or adjust color across both parts, and revert whenever you like.
+  Find the exact frame where the wave breaks.<br>
+  Trim the clip, then crop or adjust colors for both the photo and the motion.<br>
+  You can always go back to the original.
 </p>
 
 <p align="center">
@@ -45,11 +46,11 @@
 
 <br>
 
-<h3 align="center">A whole coastline in one album.</h3>
+<h3 align="center">A coastline in one album.</h3>
 
 <p align="center">
-  Browse photos from your PC and external drives together.<br>
-  Zoom in side by side and add your favorites to an album without copying the originals.
+  Compare shots from your PC and external drives side by side.<br>
+  Add your favorites to an album without copying the originals.
 </p>
 
 <p align="center">
@@ -61,8 +62,8 @@
 <h3 align="center">A solo trip through Japan</h3>
 
 <p align="center">
-  From a station in Osaka to a Kyoto garden and the coast of Wakayama.<br>
-  Open any of the 24 stops on the offline map to revisit the photos from that day.
+  An Osaka station, a Kyoto garden, the coast of Wakayama.<br>
+  Pick any of the 24 stops on the offline map to see that day’s photos.
 </p>
 
 <p align="center">
@@ -74,8 +75,8 @@
 <h3 align="center">Your photos stay with you.</h3>
 
 <p align="center">
-  Browse, edit and revisit trips offline. No account or upload required.<br>
-  When you want to share, export a copy with the photo and its motion together.
+  Browse and edit offline, with no account or uploads.<br>
+  When you’re ready to share, export the photo and its motion together.
 </p>
 
 <p align="center">
