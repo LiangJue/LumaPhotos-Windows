@@ -6,7 +6,7 @@ from pathlib import Path
 import webview
 
 guide = Path("guide").resolve()
-out = Path("work/screens-056").resolve()
+out = Path("work/screens-057").resolve()
 out.mkdir(exist_ok=True, parents=True)
 win = webview.create_window(
     "guide", (guide / "功能地图.html").as_uri(), width=1255, height=870, hidden=True, focus=False
@@ -68,7 +68,7 @@ def run():
             "document.querySelectorAll('figure img').length>=18&&Array.from(document.images).every(x=>x.naturalWidth>40)"
         )
         assert ev(
-            "['调整停留点','详细路线','上一站','整理旅程','0.5.6','打开文件','重试原范围'].every(t=>document.body.innerText.includes(t))"
+            "['调整停留点','详细路线','上一站','整理旅程','0.5.7','打开文件','重试原范围','.livp'].every(t=>document.body.innerText.includes(t))"
         )
         assert ev(
             "['open','library','places','trips','albums','collections','compare','recovery','view','edit','export'].every(k=>document.getElementById(k))"

@@ -50,7 +50,9 @@ export type Item = {
   date: string
   dated: boolean
   sound: boolean
-  status: 'id' | 'name' | 'missing' | 'ambiguous' | 'conflict' | 'error' | ''
+  status: 'id' | 'package' | 'name' | 'missing' | 'ambiguous' | 'conflict' | 'error' | ''
+  livp?: boolean
+  livpIssue?: string
   seconds: number
   originalKey: number | null
   shot?: 'likely' | 'maybe' | ''
@@ -93,6 +95,10 @@ export type Info = {
   camera: string
   path: string
 }
+export type PlaybackInfo = Info | { cachedOnly: true; frames: number[]; duration: number }
+export const playbackInfo = (item: Item) =>
+  api<PlaybackInfo>('detail/' + item.id + (item.kind === 'live' ? '?preview=1' : ''))
+
 export type Job = {
   id?: string
   active?: boolean
@@ -168,7 +174,8 @@ export const sizeText = (n: number) =>
 export const fmtDate = (s: string, short = false) =>
   (short ? '' : s.slice(0, 4) + '年') + Number(s.slice(5, 7)) + '月' + Number(s.slice(8, 10)) + '日'
 export const titleDate = (s: string) => fmtDate(s) + '  ' + s.slice(11, 16)
-export const warn = (a: Item) => !['id', ''].includes(a.status) && !(a.status === 'name' && a.accepted)
+export const warn = (a: Item) =>
+  !['id', 'package', ''].includes(a.status) && !(a.status === 'name' && a.accepted)
 export function shot(a: Item) {
   if (a.kind !== 'photo' || a.classification === 'photo') return ''
   return a.classification === 'screenshot' ? 'likely' : a.shot || ''
@@ -177,15 +184,17 @@ export const itemDate = (a: Item) =>
   a.dateFrom === '目录月份' ? (a.shotDate || a.date).slice(0, 7) : a.date.slice(0, 10)
 export const displayDate = (a: Item) =>
   a.dateFrom === '目录月份' ? itemDate(a).replace('-', '年') + '月' : fmtDate(a.date)
-export const issueName = {
+const issues = {
   missing: '实况配对文件缺失',
   ambiguous: '有多份可能的配对文件',
   conflict: '同名文件的配对标识冲突',
   error: '文件损坏或读取失败',
   name: '根据同名文件配对',
   id: '苹果标识已匹配',
+  package: '照片和短片来自同一个 LIVP 文件',
   '': '',
 }
+export const issueName = (a: Item) => a.livpIssue || issues[a.status]
 export const media = (a: Item, kind = 'thumb', k?: number | null) =>
   'media/' + kind + '/' + a.id + (k == null ? '' : '?f=' + k)
 export const coverIndex = (item: Item, meta: Info, recipe: Recipe) => {

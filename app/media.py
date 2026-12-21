@@ -4,6 +4,7 @@ import io
 import logging
 import math
 import os
+import struct
 import subprocess
 import threading
 import uuid
@@ -13,11 +14,11 @@ import imageio_ffmpeg
 import pillow_heif
 from PIL import Image, ImageCms, ImageOps, ImageStat
 
-from . import localities
+from . import livp, localities
 from .atlas import nearest
 from .edits import DEFAULT, check_recipe
 from .location import capture_location
-from .metadata import uid
+from .metadata import originals, uid
 from .quicktime import read_movie
 from .workload import foreground_read
 
@@ -94,15 +95,18 @@ def video_in(f):
     return ["-protocol_whitelist", "file,pipe", "-i", str(f)]
 
 
+class OriginalUnavailable(ValueError):
+    """An absent source can still have a usable preview. A replaced source cannot."""
+
+
 def require_files(a):
-    # For a standalone video these are two references to the very same file.
-    for r in (a["_file"],) if a["_file"] is a["_clip"] else (a["_file"], a["_clip"]):
-        if not r:
-            continue
+    for r in originals(a):
         try:
             stat = r["path"].stat()
-        except OSError:
-            raise ValueError("未找到原片，请连接硬盘后刷新图库")
+        except PermissionError as exc:
+            raise ValueError("无法访问原片，请检查读取权限") from exc
+        except OSError as exc:
+            raise OriginalUnavailable("未找到原片，请连接硬盘后刷新图库") from exc
         if (
             stat.st_mtime_ns != r["stamp"]
             or stat.st_size != r["size"]
@@ -304,11 +308,11 @@ def details(a):
         "path": str(p),
         "movie": str(m["path"]) if m else None,
         "identifier": f["cid"],
-        "issue": "",
+        "issue": a.get("livpIssue", ""),
     }
-    if f["still"]:
+    if f["still"] and not (a.get("livp") and a.get("status") == "error"):
         try:
-            with Image.open(p) as im:
+            with livp.resources(a, motion=False) as media, Image.open(media["_file"]["path"]) as im:
                 ex = im.getexif()
                 e = ex.get_ifd(34665)
                 data["w"], data["h"] = im.size[::-1] if ex.get(274) in (5, 6, 7, 8) else im.size
@@ -329,10 +333,12 @@ def details(a):
                 data["technical"] = "  ·  ".join(txt)
                 gps = ex.get_ifd(34853)
 
+        except livp.PackageError:
+            raise
         except Exception:
             LOG.info("Some EXIF fields could not be read", exc_info=True)
     if m:
-        info = read_movie(m["path"])
+        info = livp.movie_details(f) if a.get("livp") else read_movie(m["path"])
         if not info:
             raise ValueError("视频无法解析。请检查源文件是否完整")
         data.update(
@@ -447,17 +453,54 @@ class Cache:
         self.folder.mkdir(exist_ok=True, parents=True)
         self.locks = [threading.Lock() for _ in range(129)]
 
-    def get(self, a, kind, key=None):
+    def _path(self, a, kind, key=None):
         if kind not in ("photo", "thumb", "movie", "strip", "frame", "long"):
             raise ValueError("资源类型未知")
         suffix = ".mp4" if kind == "movie" else ".jpg"
         h = uid("v4", a["id"], kind, key, str(a.get("edit")) if kind == "long" else "")
-        path = self.folder / h[:2] / (h + suffix)
-        if path.exists():
+        return self.folder / h[:2] / (h + suffix)
+
+    @staticmethod
+    def _hit(a, path):
+        if not path.is_file():
+            return False
+        if a.get("livp"):
+            # Keep the existing replacement check when the package is online.
+            # Only a cache hit may tolerate a missing original.
+            try:
+                require_files(a)
+            except OriginalUnavailable:
+                pass
+        return True
+
+    def cached_timing(self, a):
+        """Read only the proxy timeline so offline playback respects saved trim points."""
+        if a["kind"] != "live":
+            return None
+        movie = self._path(a, "movie")
+        if not self._hit(a, movie):
+            return None
+        try:
+            meta = read_movie(movie)
+        except (OSError, ValueError, struct.error, ArithmeticError, IndexError):
+            return None
+        if not meta.get("width") or not meta.get("height") or not meta.get("duration"):
+            return None
+        frames = meta["frames"]
+        edit = a.get("edit") or {}
+        start, end = edit.get("start", 0), edit.get("end")
+        if (start or end is not None) and (start >= len(frames) or (end is not None and end >= len(frames))):
+            return None
+        return {"cachedOnly": True, "frames": frames, "duration": meta["duration"]}
+
+    def get(self, a, kind, key=None):
+        path = self._path(a, kind, key)
+        if self._hit(a, path):
             return path
+        h, suffix = path.stem, path.suffix
         foreground_read()
         with self.locks[int(h[0:6], 16) % len(self.locks)]:
-            if path.exists():
+            if self._hit(a, path):
                 return path
             require_files(a)
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -466,13 +509,16 @@ class Cache:
                 video = (
                     kind in ("movie", "strip", "frame", "long") or key is not None or not a["_file"]["still"]
                 )
-                with VIDEO_LOCK if video else IMAGE_LOCK:
+                with (
+                    VIDEO_LOCK if video else IMAGE_LOCK,
+                    livp.resources(a, still=not video, motion=video) as media,
+                ):
                     if kind == "movie":
-                        proxy(a, temp)
+                        proxy(media, temp)
                     elif kind == "strip":
-                        contact_strip(a, temp)
+                        contact_strip(media, temp)
                     elif kind == "long":
-                        long_exposure(a, a.get("edit") or DEFAULT).save(
+                        long_exposure(media, a.get("edit") or DEFAULT).save(
                             temp, "JPEG", quality=95, subsampling=0
                         )
                     else:
@@ -480,10 +526,12 @@ class Cache:
                         if key is not None or not a["_file"]["still"]:
                             if not a["_clip"] or (key is not None and not 0 <= key <= 4096):
                                 raise ValueError("帧不可用")
-                            im = frame_image(a["_clip"]["path"], key or 0, size, True)
+                            im = frame_image(media["_clip"]["path"], key or 0, size, True)
                         else:
-                            im = still_image(a["_file"]["path"], size)
+                            im = still_image(media["_file"]["path"], size)
                         im.save(temp, "JPEG", quality=85 if kind == "thumb" else 95, subsampling=0)
+                if a.get("livp"):
+                    require_files(a)
                 os.replace(temp, path)
             finally:
                 temp.unlink(missing_ok=True)

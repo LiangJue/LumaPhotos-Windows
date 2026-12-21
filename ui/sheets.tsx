@@ -216,11 +216,17 @@ export function InfoCard({
           )}
           <div>
             {warn(item) ? <AlertCircle className="gold" /> : <Check className="blue" />}
-            {item.accepted ? '已手动确认配对' : issueName[item.status]}
+            {item.accepted ? '已手动确认配对' : issueName(item)}
           </div>
-          {detail.movie && item.kind === 'live' && <small>{detail.movie}</small>}
+          {detail.movie && item.kind === 'live' && item.status !== 'package' && (
+            <small>{item.livp ? '短片保存在 LIVP 原件中' : detail.movie}</small>
+          )}
           {(detail.identifier || detail.videoId) && (
-            <small>配对标识　{detail.identifier || detail.videoId}</small>
+            <small>
+              {item.status === 'package' ? (detail.identifier ? '照片标识' : '短片标识') : '配对标识'}
+              {'　'}
+              {detail.identifier || detail.videoId}
+            </small>
           )}
           {item.status === 'name' && (
             <button className="text-button" onClick={() => update(item, { accepted: !item.accepted })}>
@@ -280,7 +286,12 @@ export function ExportPanel({
     ['photo', '静态照片', 'JPEG　·　导出当前封面及调整', <FileImage />],
     ['long', '模拟长曝光', 'JPEG　·　叠加选段里的画面，适合固定机位', <Clock />],
     ['video', '存储为视频', 'MP4　·　应用修剪和声音设置', <Video />],
-    ['original', '未修改的原片', '附带同名 AAE，逐个核对 SHA-256', <Files />],
+    [
+      'original',
+      '未修改的原片',
+      item.livp ? '完整复制 LIVP 文件，核对 SHA-256' : '附带同名 AAE，逐个核对 SHA-256',
+      <Files />,
+    ],
   ]
   async function save() {
     setChoose(true)
@@ -340,7 +351,9 @@ export function ExportPanel({
         <>
           <div className="pref-block">
             {options.map(([id, title, sub, icon]) =>
-              item.kind === 'live' || id === 'original' || (id === 'photo' && item.kind === 'photo') ? (
+              item.kind === 'live' ||
+              id === 'original' ||
+              (id === 'photo' && item.kind === 'photo' && !(item.livp && item.status === 'error')) ? (
                 <Row
                   key={id}
                   checked={mode === id}

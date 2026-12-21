@@ -1,6 +1,6 @@
 # 第三方组件与素材 · Third-party notices
 
-Luma Photos 0.5.6 · Windows x64 · Open-source release
+Luma Photos 0.5.7 · Windows x64 · Open-source release
 
 项目自有源代码、原创文档和程序图标采用 GNU GPL 第 2 版或以后版本（GPL-2.0-or-later），见同级 LICENSE。第三方组件、商标、外部内容、照片、地图和数据各自保留相应的权利和许可。示例的时间、配对信息和练习地点用于演示。没有任何供应商或素材提供者为流光相册背书。
 
@@ -19,7 +19,7 @@ Luma Photos 0.5.6 · Windows x64 · Open-source release
 
 本包 FFmpeg 文件 SHA-256 为 `3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec`。精确构建参数和已确认的来源见同一许可目录中的 `codec-sources.txt`。本机核验用的 [FFmpeg 主源码](https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz) 和 [签名](https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz.asc) 不包含所有第三方静态依赖的构建材料。
 
-**源码与复核**　[本版本的编解码组件源码及核验材料](https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Codec-Sources.zip)包括上述上游源码、发行签名、配置和摘要。此材料包不涵盖 FFmpeg 静态构建的全部第三方依赖。再分发时请核对实际组合的许可、版本、修改、构建脚本和对应源码要求。详见 [FFmpeg 许可说明](https://ffmpeg.org/legal.html)、[GPLv2 第 3 节](https://opensource.org/license/gpl-2-0)及 [GPLv3 第 6 节](https://opensource.org/license/gpl-3-0)。
+**源码与复核**　[本版本的编解码组件源码及核验材料](https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.7/LumaPhotos-0.5.7-Codec-Sources.zip)包括上述上游源码、发行签名、配置和摘要。此材料包不涵盖 FFmpeg 静态构建的全部第三方依赖。再分发时请核对实际组合的许可、版本、修改、构建脚本和对应源码要求。详见 [FFmpeg 许可说明](https://ffmpeg.org/legal.html)、[GPLv2 第 3 节](https://opensource.org/license/gpl-2-0)及 [GPLv3 第 6 节](https://opensource.org/license/gpl-3-0)。
 
 ## 桌面、网络与前端
 

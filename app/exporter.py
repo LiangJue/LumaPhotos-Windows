@@ -11,6 +11,7 @@ from pathlib import Path
 import piexif
 from PIL import Image
 
+from . import livp
 from .edits import adjust, check_recipe, video_filters
 from .media import (
     _SRGB_BYTES,
@@ -22,7 +23,7 @@ from .media import (
     still_image,
     video_in,
 )
-from .metadata import apple_id, apple_note
+from .metadata import apple_id, apple_note, originals
 from .quicktime import add_still_time, read_movie
 
 LOG = logging.getLogger("luma")
@@ -205,7 +206,6 @@ def export(a, recipe, fmt, dest, *, location=True, accept=False, progress=lambda
     if a["status"] == "name" and fmt != "original" and not accept:
         raise ValueError("这组文件只有同名线索。请先确认动态画面属于同一张照片")
     file = a["_file"]
-    clip = a["_clip"]
     p = file["path"]
     if fmt in ("live", "live-jpg", "video", "long") and a["kind"] != "live":
         raise ValueError("请选择实况照片")
@@ -225,12 +225,13 @@ def export(a, recipe, fmt, dest, *, location=True, accept=False, progress=lambda
     try:
         progress("检查原片")
         if fmt == "original":
-            originals = [p] + ([clip["path"]] if clip and clip["path"] != p else [])
-            for f in originals[:]:
-                aae = f.with_suffix(".AAE")
-                if aae.is_file() and aae not in originals:
-                    originals.append(aae)
-            for f in originals:
+            paths = [r["path"] for r in originals(a)]
+            if not a.get("livp"):
+                for f in paths[:]:
+                    aae = f.with_suffix(".AAE")
+                    if aae.is_file() and aae not in paths:
+                        paths.append(aae)
+            for f in paths:
                 if (temp / f.name).exists():
                     raise ValueError("文件名冲突，请分别导出")
                 progress("核对原件与副本的 SHA-256")
@@ -247,30 +248,8 @@ def export(a, recipe, fmt, dest, *, location=True, accept=False, progress=lambda
                 source_stat = f.stat()
                 os.utime(temp / f.name, ns=(source_stat.st_atime_ns, source_stat.st_mtime_ns))
         else:
-            src = read_movie(clip["path"]) if clip else {}
-            frames = src.get("frames", [])
-            if clip and not frames:
-                raise ValueError("无法解析此实况照片的时间轴")
-            r = check_recipe(recipe, len(frames))
-            key = r["key"]
-            cid = str(uuid.uuid4()).upper() if fmt.startswith("live") else None
-            if fmt not in ("photo", "long"):
-                progress("渲染动态画面与声音")
-                movie = temp / (name + (".MOV" if cid else ".mp4"))
-                render_movie(a, r, src, temp, movie, cid, location)
-                (temp / "grade.cube").unlink(missing_ok=True)
-            if fmt != "video":
-                progress("生成静态封面")
-                # Preserve full sensor resolution when the user chooses Original.
-                im = (
-                    long_exposure(a, r)
-                    if fmt == "long"
-                    else frame_image(clip["path"], key, hdr=True)
-                    if key is not None
-                    else still_image(p)
-                )
-                im = adjust(im, r)
-                save_photo(im, temp / (name + (".HEIC" if fmt == "live" else ".JPG")), a, cid, location)
+            with livp.resources(a, still=fmt != "video") as media:
+                _render(media, recipe, fmt, name, temp, location, progress)
         progress("核对导出结果")
         require_files(a)
         if any(f.stat().st_size == 0 for f in temp.iterdir()):
@@ -282,3 +261,31 @@ def export(a, recipe, fmt, dest, *, location=True, accept=False, progress=lambda
     finally:
         if not published and temp.parent == root and temp.name.startswith(".luma-"):
             shutil.rmtree(temp, ignore_errors=True)
+
+
+def _render(a, recipe, fmt, name, temp, location, progress):
+    clip = a["_clip"]
+    src = read_movie(clip["path"]) if clip else {}
+    frames = src.get("frames", [])
+    if clip and not frames:
+        raise ValueError("无法解析此实况照片的时间轴")
+    r = check_recipe(recipe, len(frames))
+    key = r["key"]
+    cid = str(uuid.uuid4()).upper() if fmt.startswith("live") else None
+    if fmt not in ("photo", "long"):
+        progress("渲染动态画面与声音")
+        movie = temp / (name + (".MOV" if cid else ".mp4"))
+        render_movie(a, r, src, temp, movie, cid, location)
+        (temp / "grade.cube").unlink(missing_ok=True)
+    if fmt != "video":
+        progress("生成静态封面")
+        # Preserve full sensor resolution when the user chooses Original.
+        im = (
+            long_exposure(a, r)
+            if fmt == "long"
+            else frame_image(clip["path"], key, hdr=True)
+            if key is not None
+            else still_image(a["_file"]["path"])
+        )
+        im = adjust(im, r)
+        save_photo(im, temp / (name + (".HEIC" if fmt == "live" else ".JPG")), a, cid, location)

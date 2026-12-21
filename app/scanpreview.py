@@ -87,6 +87,7 @@ class Preview:
             for a in grouped
             if (
                 a["status"] == ""
+                or a["status"] == "package"
                 or (a["kind"] == "live" and a["status"] == "id" and a["_file"]["key"] == a["_clip"]["key"])
             )
         ]

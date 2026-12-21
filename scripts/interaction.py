@@ -3,11 +3,13 @@
 import hashlib
 import json
 import logging
+import os
 import shutil
 import sys
 import tempfile
 import time
 import traceback
+import zipfile
 from pathlib import Path
 
 from app.metadata import ALL, entry, extract, join_files
@@ -22,7 +24,15 @@ assert ROOT.parent == workspace and ROOT.name.startswith("interaction-")
 picked = ROOT / "原片 测试"
 picked.mkdir()
 apple = Path("work/samples")
+livp = os.environ.get("QA_LIVP") == "1"
+primary = "IMG_0527.LiVp" if livp else "IMG_0527.HEIC"
+if livp:
+    with zipfile.ZipFile(picked / primary, "x", zipfile.ZIP_DEFLATED) as package:
+        package.write(apple / "IMG_0527.HEIC", "photo/IMG_0527.HEIC")
+        package.write(apple / "IMG_0527.MOV", "video/motion.MOV")
 for f in apple.glob("IMG*"):
+    if livp and f.stem == "IMG_0527":
+        continue
     shutil.copy2(f, picked / f.name)
 shutil.copy2(Path("demo") / "切尔西.JPG", picked / "321.jpg")
 shutil.copy2(Path("demo") / "入夜.MOV", picked / "321.mov")
@@ -165,7 +175,8 @@ def interact(win, desktop):
     tap(".done")
     wait('!!document.querySelector(".edit-btn")')
     time.sleep(0.25)
-    a = next(a for a in desktop.catalog.items.values() if a["name"] == "IMG_0527.HEIC")
+    a = next(a for a in desktop.catalog.items.values() if a["name"] == primary)
+    assert bool(a.get("livp")) == livp
     r = a["edit"]
     print("recipe", r, flush=True)
     assert (

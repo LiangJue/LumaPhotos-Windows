@@ -41,8 +41,9 @@ def get(b, *kinds):
     return b
 
 
-def find_moov(f):
-    end = f.seek(0, 2)
+def find_moov(f, end=None):
+    if end is None:
+        end = f.seek(0, 2)
     start = 0
     for _ in range(10000):
         if start + 8 > end:
@@ -131,8 +132,15 @@ def frame_times(stbl, scale, offset):
 
 def read_movie(path, *, include_frames=True, locations_only=False, remember_span=False):
     with open(path, "rb") as f:
-        _, moov = find_moov(f)
-        moov_start = f.tell() - len(moov)
+        return read_movie_stream(
+            f, include_frames=include_frames, locations_only=locations_only, remember_span=remember_span
+        )
+
+
+def read_movie_stream(f, size=None, *, include_frames=True, locations_only=False, remember_span=False):
+    # A known length avoids inflating a compressed LIVP member just to seek to EOF.
+    _, moov = find_moov(f, size)
+    moov_start = f.tell() - len(moov)
     if not moov:
         return {}
     md = info(get(moov, b"meta")) or info(get(moov, b"udta", b"meta"))

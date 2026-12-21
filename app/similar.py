@@ -17,9 +17,10 @@ from statistics import median
 
 from PIL import Image, ImageFilter, ImageOps, ImageStat
 
+from . import livp
 from .catalog import connect
 from .media import padded_heif, require_files
-from .metadata import uid
+from .metadata import originals, uid
 from .workload import lower_priority, memory_pressure, yield_to_viewer
 
 LOG = logging.getLogger("luma")
@@ -83,8 +84,12 @@ def descriptor(photo, original_size=None):
 
 
 def describe_item(a):
-    p = a["_file"]["path"]
     require_files(a)
+    with livp.resources(a, motion=False) as media:
+        return _describe_photo(media["_file"]["path"])
+
+
+def _describe_photo(p):
     # Resize before orienting so a full-resolution phone photograph isn't
     # duplicated just to rotate the small analysis image.
     try:
@@ -256,9 +261,9 @@ def cluster(assets, values, wide, stop):
 
 
 def auxiliary(a):
-    files = [a["_file"]["path"]]
-    if a["kind"] == "live":
-        files.append(a["_clip"]["path"])
+    files = [r["path"] for r in originals(a)]
+    if a.get("livp"):
+        return [("livp", files[0])]
     parts = [("photo", files[0])]
     if len(files) == 2:
         parts.append(("motion", files[1]))

@@ -174,7 +174,9 @@ class Cleanup:
             _, p = path_pair(root, rec, rel)
             if signature(p) != rec["_parts"][rel]:
                 raise ValueError("文件已改变")
-            asset = {"id": rec["_asset"], "_file": entry(p, p.stat(), {}), "_clip": {}}
+            st = p.stat()
+            meta = extract(p, st) if p.suffix.lower() == ".livp" else {}
+            asset = {"id": rec["_asset"], "_file": entry(p, st, meta), "_clip": {}}
             return send_file(lib.cache.get(asset, "thumb"), conditional=True)
 
         @app.post(scope + "/review")

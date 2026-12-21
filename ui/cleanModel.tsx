@@ -99,7 +99,7 @@ export const kindLabel = {
 export function safety(a: Item): string {
   if (a.splitSource) return '跨来源实况'
   return warn(a)
-    ? issueName[a.status]
+    ? issueName(a)
     : a.favorite
       ? '已收藏'
       : a.stars

@@ -30,12 +30,13 @@ import {
   clamp,
   displayDate,
   media,
+  playbackInfo,
   shot,
   issueName,
   stamp,
   warn,
   type Item,
-  type Info,
+  type PlaybackInfo,
   type Recipe,
   type Update,
   type Notify,
@@ -86,8 +87,10 @@ export function Viewer({
   showcase,
   reading,
 }: Props) {
-  const [info, setInfo] = useState<Info | null>(null),
+  const [playback, setPlayback] = useState<PlaybackInfo | null>(null),
     [loadError, setLoadError] = useState('')
+  const cachedOnly = playback !== null && 'cachedOnly' in playback
+  const info = cachedOnly ? null : playback
   const [sheet, setSheet] = useState<Sheet>(''),
     [bars, setBars] = useState(true)
   const [editing, setEditing] = useState(false),
@@ -120,11 +123,12 @@ export function Viewer({
     !preview &&
     !!info &&
     !video &&
+    !(a.livp && a.status === 'error') &&
     (!live || (!noVideo && !!info.frames.length && info.frames.length <= 1200))
-  const times = info?.frames || [],
+  const times = playback?.frames || [],
     end = r.end ?? times.length - 1
   const t0 = times[r.start] || 0,
-    t1 = times[end + 1] ?? info?.duration ?? a.seconds
+    t1 = times[end + 1] ?? playback?.duration ?? a.seconds
   const aspect = info?.w && info.h ? (r.turn % 2 ? info.h / info.w : info.w / info.h) : 1
   const equal = (left: Recipe, right: Recipe) =>
     Object.keys(blank).every(
@@ -134,11 +138,11 @@ export function Viewer({
   const soundOff = !a.sound || r.muted || silent
   useEffect(() => {
     let removed = false
-    api<Info>('detail/' + a.id)
+    playbackInfo(a)
       .then((d) => {
         if (!removed) {
-          setInfo(d)
-          setFrame(coverIndex(a, d, r))
+          setPlayback(d)
+          if (!('cachedOnly' in d)) setFrame(coverIndex(a, d, r))
         }
       })
       .catch((e) => {
@@ -180,7 +184,7 @@ export function Viewer({
   function play(fromStart = false, override?: PlayMode) {
     firstPlay.current = false
     const v = vref.current
-    if (!v || !info || noVideo) {
+    if (!v || !playback || noVideo) {
       notify('视频暂不可用，请检查磁盘连接和文件格式')
       return
     }
@@ -257,10 +261,10 @@ export function Viewer({
       })
   }
   useEffect(() => {
-    if (!firstPlay.current || !info || !canPlay || !live || editing || sheet || playing) return
+    if (!firstPlay.current || !playback || !canPlay || !live || editing || sheet || playing) return
     firstPlay.current = false
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play(true, 'live')
-  }, [info, canPlay, live, editing, sheet, playing])
+  }, [playback, canPlay, live, editing, sheet, playing])
   function toggle() {
     if (playing) pause(!editing)
     else {
@@ -281,6 +285,10 @@ export function Viewer({
     }
   }
   function panel(s: Sheet) {
+    if (cachedOnly && (s === 'info' || s === 'export' || s === 'restore')) {
+      notify('当前为离线预览，请接回原盘并刷新图库')
+      return
+    }
     pause(true)
     setBars(true)
     setSheet(s)
@@ -484,6 +492,15 @@ export function Viewer({
                 <Spinner /> 正在读取同一文件夹
               </span>
             )}
+            {cachedOnly && (
+              <span
+                className="quick-progress cached-preview"
+                role="status"
+                title="接回原盘并刷新图库后可编辑和导出"
+              >
+                离线预览
+              </span>
+            )}
             {shots && a.kind === 'photo' && (
               <button
                 className="mini quick-classify"
@@ -506,7 +523,7 @@ export function Viewer({
             </small>
           </div>
           <div className="actions">
-            {!preview && a.edit && (
+            {!preview && !cachedOnly && a.edit && (
               <button onClick={() => panel('restore')} className="text-button red">
                 复原
               </button>
@@ -605,7 +622,7 @@ export function Viewer({
             {warn(a) && !noVideo && !preview && (
               <button className="pair-warning" onClick={() => info && panel('info')}>
                 <AlertTriangle size={16} />
-                {issueName[a.status]}　查看信息
+                {issueName(a)}　查看信息
               </button>
             )}
             {video && canPlay && !playing && (
@@ -706,7 +723,12 @@ export function Viewer({
               </div>
             ) : (
               <>
-                <Icon title="导出副本  Ctrl+S" className="round export" onClick={() => panel('export')}>
+                <Icon
+                  title="导出副本  Ctrl+S"
+                  className="round export"
+                  disabled={cachedOnly}
+                  onClick={() => panel('export')}
+                >
                   <Download size={21} />
                 </Icon>
                 <div className="footer-middle glass">

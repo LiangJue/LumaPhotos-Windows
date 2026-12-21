@@ -35,7 +35,7 @@ def run_desktop(home, *, source=None, qa=None):
             except (ValueError, OSError) as e:
                 desktop.catalog.state["notice"] = str(e)
     win = webview.create_window(
-        "流光相册  0.5.6 · 实况快看",
+        "流光相册  0.5.7 · 实况快看",
         url,
         width=1280,
         height=848,

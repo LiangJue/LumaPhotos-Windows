@@ -1,6 +1,6 @@
-Codec provenance / Luma Photos 0.5.6 / Windows x64
+Codec provenance / Luma Photos 0.5.7 / Windows x64
 Upstream source archives and checksums. Not all static dependency sources are included.
-https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Codec-Sources.zip
+https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.7/LumaPhotos-0.5.7-Codec-Sources.zip
 Unmodified FFmpeg is invoked as a separate process, not linked to the application.
 SHA256 3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec  ffmpeg-win-x86_64-v9.0.2.exe
 https://github.com/imageio/imageio-ffmpeg/blob/v0.8.2/tools/ffmpeg-sources.json

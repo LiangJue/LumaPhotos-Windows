@@ -21,7 +21,7 @@ from .catalog import Catalog
 from .cleanup_api import Cleanup
 from .edits import DEFAULT
 from .exporter import export
-from .media import details
+from .media import OriginalUnavailable, details
 
 BASE = Path(__file__).resolve().parent.parent
 LOG = logging.getLogger("luma")
@@ -369,7 +369,15 @@ class Desktop:
 
         @app.get(scope + "/detail/<key>")
         def detail(key):
-            return jsonify(details(lib.viewable(key)))
+            item = lib.viewable(key)
+            try:
+                return jsonify(details(item))
+            except OriginalUnavailable:
+                if request.args.get("preview") == "1":
+                    timing = lib.cache.cached_timing(item)
+                    if timing is not None:
+                        return jsonify(timing)
+                raise
 
         @app.post(scope + "/edit/<key>")
         def edit(key):

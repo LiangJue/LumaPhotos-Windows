@@ -548,7 +548,7 @@ class Catalog:
                 self.preview = first_page
                 # Only a definitive local identity may be edited before the
                 # complete directory join. Uncertain pairs stay read-only.
-                confirmed = focus["status"] in ("", "id")
+                confirmed = focus["status"] in ("", "id", "package")
                 if confirmed:
                     self.items[focus["id"]] = focus
                 self.update(

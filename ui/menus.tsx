@@ -181,7 +181,7 @@ export function Menus({
               }}
             />
           </div>
-          <p className="fine">流光相册 0.5.6　·　实况快看</p>
+          <p className="fine">流光相册 0.5.7　·　实况快看</p>
         </Modal>
       )}
       {menu === 'keys' && (

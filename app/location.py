@@ -32,7 +32,7 @@ def _valid(lat, lon):
 
 def trusted_motion(item):
     """Using a secondary file's position requires a known or confirmed pairing."""
-    return item.get("kind") != "live" or item.get("status") == "id" or bool(item.get("accepted"))
+    return item.get("kind") != "live" or item.get("status") in ("id", "package") or bool(item.get("accepted"))
 
 
 def shot_time(item):

@@ -1,6 +1,7 @@
 """Find the Exif entity using HEIF iinf/iloc. Avoid reading image tiles on slow disks."""
 
 import struct
+from contextlib import nullcontext
 
 from .quicktime import boxes, get
 
@@ -59,9 +60,9 @@ def read_entity(meta):
     return []
 
 
-def read_header(path, stat, tags=None):
+def read_header(path, stat, tags=None, *, stream=None):
     ext = path.suffix.lower()
-    with path.open("rb") as f:
+    with path.open("rb") if stream is None else nullcontext(stream) as f:
         if ext in (".jpg", ".jpeg"):
             # Camera Exif appears in an APP1 segment preceding the compressed scan.
             sample = f.read(65536)

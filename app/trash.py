@@ -21,7 +21,7 @@ from pathlib import Path
 
 from .albums import forget_purged
 from .db import connect
-from .metadata import ALL
+from .metadata import ALL, originals
 from .places import purge_locations
 from .sources import disk_identity
 
@@ -114,9 +114,9 @@ def is_protected(a):
 def selected_files(root, a):
     if a["kind"] == "video":
         raise ValueError("此版本仅整理照片和实况")
-    if a["status"] not in ("", "id") and not (a["status"] == "name" and a.get("accepted")):
+    if a["status"] not in ("", "id", "package") and not (a["status"] == "name" and a.get("accepted")):
         raise ValueError("请先确认配对或检查关联文件")
-    parts = [a["_file"]] + ([a["_clip"]] if a["_clip"] else [])
+    parts = originals(a)
     mains = {rec["path"] for rec in parts}
     result = {}
     for rec in parts:
@@ -129,6 +129,9 @@ def selected_files(root, a):
         if sg != [rec["size"], rec["stamp"], rec["inode"]] or p.stat().st_dev != rec["device"]:
             raise ValueError("原件已变化，请重新扫描")
         result[rel] = sg
+        if a.get("livp"):
+            # All components are internal. Never take a loose file or its sidecar.
+            continue
         # Do not detach a same-name, ambiguous or unsupported companion.
         for ext in (
             ".heic",
@@ -292,9 +295,7 @@ class Recycle:
         busy_paths = set()
         for k in keep:
             kept = self.lib.fetch(k)
-            for primary in (kept["_file"], kept["_clip"]):
-                if not primary:
-                    continue
+            for primary in originals(kept):
                 root = verified(primary["_source"])
                 p = primary["path"]
                 if signature(guard_path(root, str(p.relative_to(root)))) != [

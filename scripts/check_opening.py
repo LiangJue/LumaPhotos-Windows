@@ -1,9 +1,13 @@
 """End-to-end: exercise only the app's hidden QA WebView and files in a disposable profile."""
 
+import io
 import json
 import shutil
 import threading
+import zipfile
 from pathlib import Path
+
+from PIL import Image
 
 from app import catalog, similar
 from scripts.check_collections import helpers, snapshot
@@ -144,7 +148,41 @@ def exercise(win, desktop, ev, click, shot, key, until, state):
     until("document.querySelector('.title-box .summary span')?.innerText==='1 个项目'")
     assert Path(lib.state["path"]) == nested and not lib.state["shallow"]
     assert snapshot(root) == before
+    package = lib.home / "封装实况"
+    package.mkdir()
+    packed = package / "周末 01.LiVp"
+    jpeg = io.BytesIO()
+    with Image.open("demo/花开.HEIC") as original_photo:
+        original_photo.convert("RGB").save(jpeg, "JPEG")
+    with zipfile.ZipFile(packed, "x", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("image/photo.JPG", jpeg.getvalue())
+        z.write("demo/花开.MOV", "video/motion.mov")
+    missing = package / "缺少短片.livp"
+    with zipfile.ZipFile(missing, "x") as z:
+        z.write("demo/花开.HEIC", "a.heic")
+    baseline = snapshot(package)
+    drop_fixture(win, ev, until, packed)
+    until("document.querySelector('.viewer')?.getAttribute('aria-label')==='周末 01.LiVp'")
+    until("document.querySelector('.viewer video')?.readyState>=2")
+    until("!!document.querySelector('.gallery[data-phase=ready]')")
+    assert not count(".pair-warning")
+    assert lib.fetch(lib.state["focusId"])["status"] == "package"
+    click(".info-action")
+    until("document.querySelector('.scrim')?.innerText.includes('同一个 LIVP 文件')")
+    assert ".luma-livp-" not in text(".scrim")
+    shot("57-livp-info")
+    click(".scrim .modal-title button")
+    key("Escape")
+    expect(".tile", 2)
+    expect(".tile .badge.tl", 1)
+    click('.tile[aria-label="缺少短片.livp"]')
+    until("document.querySelector('.pair-warning')?.innerText.includes('LIVP 内缺少短片')")
+    until("document.querySelector('.mat img:not(.soft)')?.naturalWidth>0")
+    assert not count(".viewer video")
+    shot("57-livp-incomplete")
+    assert snapshot(package) == baseline
     print(
-        "PASS single MOV -> verified live, editable while indexing, WebView file and directory drops, shallow view, opt-in expand, pinned live, unread and retry; untouched fixtures",
+        "PASS single MOV, quick editing, WebView file and directory drops, shallow view, expand, pinned live, "
+        "retry, LIVP drag, information and missing video fallback; untouched fixtures",
         flush=True,
     )

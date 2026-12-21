@@ -7,6 +7,7 @@ import json
 import os
 import shutil
 import time
+import zipfile
 from pathlib import Path
 
 from .diagnostics import failure_kind
@@ -52,6 +53,7 @@ def verify(win, desktop):
         single_dir.mkdir()
         for part in ("花开.HEIC", "花开.MOV"):
             shutil.copy2(BASE / "demo" / part, single_dir / part)
+        native_pick = desktop.pick
         desktop.pick = lambda *, single: str(single_dir / "花开.MOV") if single else None
         tap(".open-single")
         expect('document.querySelector(".viewer video")?.readyState>=2')
@@ -61,6 +63,97 @@ def verify(win, desktop):
         report["singleFile"] = desktop.catalog.fetch(desktop.catalog.state["focusId"])["status"]
         if report["singleFile"] != "id":
             raise RuntimeError("Single-file launch did not match the still and motion")
+        tap(".viewer-top .round")
+        tap(".source")
+        tap(".source-options [data-action=home]")
+
+        # Generate, open and round-trip a single package in this test profile.
+        # The frozen EXE must include all ZIP, image and movie decoders.
+        folder = base / "封装测试"
+        folder.mkdir()
+        packed = folder / "花开 01.LiVp"
+        with zipfile.ZipFile(packed, "x", zipfile.ZIP_DEFLATED) as archive:
+            archive.write(BASE / "demo" / "花开.HEIC", "still/IMG_01.heic")
+            archive.write(BASE / "demo" / "花开.MOV", "motion/clip.mov")
+        digest = hashlib.sha256(packed.read_bytes()).digest()
+        copies = base / "封装导出"
+        copies.mkdir()
+        # Keep Desktop.pick in the loop and replace only the blocking OS dialog.
+        # This checks the actual filter that reaches the Windows file picker.
+        desktop.pick = native_pick
+        native_dialog = win.create_file_dialog
+
+        def fixture_dialog(_dialog_type, **opts):
+            if "file_types" in opts:
+                report["livpPicker"] = "*.livp" in opts["file_types"][0] and not opts["allow_multiple"]
+                return (str(packed),)
+            return (str(copies),)
+
+        win.create_file_dialog = fixture_dialog
+        tap(".open-single")
+        expect('document.querySelector(".viewer video")?.readyState>=2')
+        expect("!!document.querySelector('.gallery[data-phase=ready]')")
+        expect("document.querySelector('.mat img:not(.soft)')?.naturalWidth>0")
+        item = desktop.catalog.fetch(desktop.catalog.state["focusId"])
+        if (
+            not report.get("livpPicker")
+            or len(desktop.catalog.items) != 1
+            or not item.get("livp")
+            or item["kind"] != "live"
+            or item["status"] != "id"
+            or not item["sound"]
+            or item["size"] != packed.stat().st_size
+        ):
+            raise RuntimeError("Incorrect LIVP identification")
+        if win.evaluate_js("matchMedia('(prefers-reduced-motion: reduce)').matches"):
+            tap(".effect-live button")
+        expect('document.querySelector(".viewer video")?.currentTime>0.1')
+        tap(".export")
+        tap(".export-panel .primary")
+        expect("!!document.querySelector('.job-done')")
+        copied = Path(desktop.job["folder"]) / packed.name
+        if (
+            desktop.job["files"] != [packed.name]
+            or list(folder.iterdir()) != [packed]
+            or any(hashlib.sha256(p.read_bytes()).digest() != digest for p in (packed, copied))
+        ):
+            raise RuntimeError("LIVP original copy did not match")
+        report.update(livpPlayback=True, livpOriginal=True)
+        win.create_file_dialog = native_dialog
+        tap(".job-done .secondary")
+        tap(".viewer-top .round")
+        # Only rename the sample directory we just created. Test the media
+        # routes separately so a warm WebView HTTP cache cannot mask a miss.
+        expect("document.querySelectorAll('.tile').length===1")
+        for kind in ("thumb", "photo", "movie"):
+            desktop.catalog.cache.get(item, kind)
+        detached = base / "封装测试已断开"
+        if folder.resolve().parent != base.resolve() or detached.exists():
+            raise RuntimeError("Unexpected test source")
+        folder.rename(detached)
+        try:
+            with desktop.app.test_client() as client:
+                for kind in ("thumb", "photo", "movie"):
+                    url = desktop.scope + "/media/" + kind + "/" + item["id"]
+                    with client.get(url, headers={"Host": desktop.host, "Range": "bytes=0-63"}) as response:
+                        if response.status_code != 206 or len(response.get_data()) != 64:
+                            raise RuntimeError("Cached LIVP media unavailable")
+            tap(".tile")
+            expect("!!document.querySelector('.viewer .cached-preview')")
+            expect("document.querySelector('.viewer video')?.readyState>=2")
+            expect("document.querySelector('.mat img:not(.soft)')?.naturalWidth>0")
+            if win.evaluate_js("document.querySelector('.viewer video').paused"):
+                tap(".effect-live button")
+            expect("document.querySelector('.viewer video')?.currentTime>0.1")
+            expect("document.querySelector('.edit-btn').disabled && document.querySelector('.export').disabled")
+            tap(".viewer-top .round")
+        finally:
+            detached.rename(folder)
+        tap(".tile")
+        expect("document.querySelector('.edit-btn')?.disabled===false && !document.querySelector('.cached-preview')")
+        if hashlib.sha256(packed.read_bytes()).digest() != digest:
+            raise RuntimeError("Offline test changed the original")
+        report.update(livpOfflineCache=True, livpOfflinePlayback=True, livpReconnected=True)
         tap(".viewer-top .round")
         tap(".source")
         tap(".source-options [data-action=home]")

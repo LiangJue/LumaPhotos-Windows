@@ -56,10 +56,14 @@ export function Stage({
   const [zoom, setZoom] = useState(1),
     [position, setPosition] = useState([0, 0])
   const [natural, setNatural] = useState<number | null>(null)
+  const [videoRatio, setVideoRatio] = useState(0)
   const drag = useRef<{ x: number; y: number; left: number; top: number; held: boolean } | null>(null),
     timer = useRef(0)
   const click = useRef(0)
-  const full = natural || (info?.w && info?.h ? info.w / info.h : 1)
+  // A frame cover can be cached without the original EXIF dimensions. Use
+  // the decoded preview's own aspect until the original is available.
+  const originalRatio = info?.w && info.h ? info.w / info.h : 0
+  const full = (posterKey === null && natural) || originalRatio || natural || videoRatio || 1
   const ratio = r.turn % 2 === 0 ? full : 1 / full
   const [x, y, cw, ch] = cropping ? [0, 0, 1, 1] : r.crop
   const scale = Math.max(
@@ -199,8 +203,7 @@ export function Stage({
               setLoaded(poster)
               onPosterLoad?.(poster)
               setBad('')
-              if (posterKey === null)
-                setNatural(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)
+              setNatural(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)
             }}
             style={{ ...clip, opacity: loaded && !bad ? 1 : 0 }}
             onError={() => {
@@ -216,6 +219,10 @@ export function Stage({
               src={media(item, 'movie')}
               className="frame clip"
               style={{ ...clip, opacity: visibleVideo ? 1 : 0 }}
+              onLoadedMetadata={(e) => {
+                const { videoWidth, videoHeight } = e.currentTarget
+                if (videoWidth && videoHeight) setVideoRatio(videoWidth / videoHeight)
+              }}
               onLoadedData={onReady}
               onError={onError}
               onEnded={onEnded}

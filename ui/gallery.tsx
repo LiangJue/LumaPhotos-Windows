@@ -1234,7 +1234,7 @@ export function Gallery({
           shots={shots}
           preview={quick && !!status.quickReadOnly}
           reading={quick}
-          playOnce={firstLook && photo.kind === 'live' && photo.status === 'id'}
+          playOnce={firstLook && photo.kind === 'live' && ['id', 'package'].includes(photo.status)}
           showcase={firstLook && status.showcase}
           addAlbum={!adding && !quick ? () => dialog({ mode: 'choose', ids: [photo.id] }) : undefined}
           selection={

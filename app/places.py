@@ -9,10 +9,10 @@ import time
 
 from PIL import Image
 
-from . import journeys, localities, travel
+from . import journeys, livp, localities, travel
 from .atlas import nearest
 from .db import connect
-from .gpsmeta import photo_gps, saved_span
+from .gpsmeta import coordinates, photo_gps, saved_span
 from .location import capture_location, trusted_motion
 from .media import require_files
 from .place_worker import batches, disk_order
@@ -51,6 +51,11 @@ def read_point(item):
     require_files(item)
     if item["status"] == "error":
         raise ValueError("媒体信息不可读")
+    if item.get("livp"):
+        record = item["_file"]
+        _, sample, movie = livp.headers(record["path"], {}, record["livp"]["signature"])
+        require_files(item)
+        return capture_location(item, coordinates(sample), movie.get("gps", "") if item["_clip"] else "")
     point = None
     failed = False
     if item["_file"]["still"]:

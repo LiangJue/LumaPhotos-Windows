@@ -11,8 +11,7 @@ import {
   LoaderCircle,
 } from 'lucide-react'
 import {
-  api,
-  type Info,
+  playbackInfo,
   type Item,
   type Recipe,
   media,
@@ -202,7 +201,7 @@ function HoverClip({ a, filter, transform }: { a: Item; filter?: string; transfo
       let begin = 0,
         finish = a.seconds
       if (a.edit && (a.edit.start || a.edit.end != null)) {
-        const d = await api<Info>('detail/' + a.id)
+        const d = await playbackInfo(a)
         begin = d.frames[a.edit.start] || 0
         finish = d.frames[(a.edit.end ?? d.frames.length - 1) + 1] ?? a.seconds
       }
@@ -305,7 +304,7 @@ export function Thumb({
             </span>
           )}
           {warn(a) && (
-            <span title={issueName[a.status]} className="badge tr">
+            <span title={issueName(a)} className="badge tr">
               <TriangleAlert size={17} color="#ffcf41" />
             </span>
           )}

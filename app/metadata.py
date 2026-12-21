@@ -11,6 +11,7 @@ import uuid
 from collections import defaultdict
 from functools import lru_cache
 
+from . import livp
 from .classify import display_date, identify
 from .gpsmeta import remember
 from .quicktime import read_movie
@@ -18,7 +19,8 @@ from .stillmeta import read_header
 
 PHOTOS = {".heic", ".heif", ".jpg", ".jpeg", ".png", ".webp", ".avif", ".tif", ".tiff", ".bmp"}
 CLIPS = {".mov", ".m4v", ".mp4"}
-ALL = PHOTOS | CLIPS
+LOOSE = PHOTOS | CLIPS
+ALL = LOOSE | {".livp"}
 MAKER = b"Apple iOS\0\x00\x01"
 DATE = re.compile(rb"(?:19|20)\d\d:\d\d:\d\d \d\d:\d\d:\d\d\x00")
 UUID = re.compile(r"[0-9A-Fa-f]{8}-(?:[0-9A-Fa-f]{4}-){3}[0-9A-Fa-f]{12}")
@@ -77,50 +79,66 @@ def normalize_date(date, fallback):
         return "1970-01-01T00:00:00"
 
 
+def _still_tags(path, data, meta):
+    meta["cid"] = apple_id(data)
+    burst = apple_id(data, 11)
+    if burst:
+        meta["burst"] = burst
+    found = DATE.findall(data)
+    if found:
+        meta["date"] = found[min(1, len(found) - 1)][:-1].decode()
+    identify(path, data, meta)
+
+
+def _movie_tags(m):
+    names = ("cid", "date", "duration", "cover", "sound", "width", "height", "codec", "metaSpan")
+    result = {k: m[k] for k in names if k in m}
+    if not UUID.fullmatch(m.get("cid", "")):
+        result["cid"] = ""
+    return result
+
+
+def _package_tags(path, meta):
+    pack, data, movie = livp.headers(path, meta)
+    meta["livp"] = pack
+    _still_tags(path.with_suffix(pack["ext"]), data, meta)
+    if movie:
+        clip = _movie_tags(movie)
+        both = bool(meta["cid"] and clip["cid"])
+        if both and meta["cid"] != clip["cid"]:
+            pack.update(status="conflict", issue="LIVP 内的照片与短片配对标识冲突")
+            return
+        clip["date"] = capture_date(clip.get("date"))
+        clip["dated"] = bool(clip["date"])
+        # A unique pair in one package has stronger evidence than two loose
+        # same-name files. Never claim an Apple ID match without both tags.
+        pack.update(status="id" if both else "package", motion=clip)
+
+
 def extract(path, stat, *, buffer=None):
     ext = path.suffix.lower()
     meta = {"cid": "", "date": "", "err": False}
     try:
-        if not stat.st_size:
+        if ext == ".livp":
+            _package_tags(path, meta)
+        elif not stat.st_size:
             raise ValueError("empty")
-        if ext in PHOTOS:
+        elif ext in PHOTOS:
             data = read_header(path, stat, meta)
             remember(path, stat, meta, data, buffer)
-            meta["cid"] = apple_id(data)
-            burst = apple_id(data, 11)
-            if burst:
-                meta["burst"] = burst
-            found = DATE.findall(data)
-            if found:
-                meta["date"] = found[min(1, len(found) - 1)][:-1].decode()
-            identify(path, data, meta)
+            _still_tags(path, data, meta)
         else:
             m = read_movie(path, include_frames=False, remember_span=True)
             if not m:
                 raise ValueError("not quicktime")
             if buffer is not None and m.get("gps"):
                 buffer.put(path, stat, m["gps"].encode("utf8"))
-            meta.update(
-                {
-                    k: m[k]
-                    for k in [
-                        "cid",
-                        "date",
-                        "duration",
-                        "cover",
-                        "sound",
-                        "width",
-                        "height",
-                        "codec",
-                        "metaSpan",
-                    ]
-                    if k in m
-                }
-            )
-            if not UUID.fullmatch(m.get("cid", "")):
-                meta["cid"] = ""
-    except (OSError, ValueError, struct.error, ArithmeticError, IndexError):
+            meta.update(_movie_tags(m))
+    except (OSError, ValueError, struct.error, ArithmeticError, IndexError) as exc:
         meta["err"] = True
+        if ext == ".livp":
+            issue = str(exc) if isinstance(exc, livp.PackageError) else livp.INVALID
+            meta["livp"] = {"status": "error", "issue": issue}
     captured = capture_date(meta.get("date"))
     meta["dated"] = bool(captured)
     meta["date"] = captured or normalize_date("", stat.st_mtime)
@@ -131,7 +149,7 @@ def entry(path, stat, meta):
     return {
         **meta,
         "path": path,
-        "still": path.suffix.lower() in PHOTOS,
+        "still": path.suffix.lower() in PHOTOS or "livp" in meta,
         "stamp": stat.st_mtime_ns,
         "inode": stat.st_ino,
         "device": stat.st_dev,
@@ -139,6 +157,12 @@ def entry(path, stat, meta):
         "key": os.path.normcase(str(path.with_suffix(""))).casefold(),
         "id": uid(path, stat.st_mtime_ns, stat.st_size),
     }
+
+
+def originals(item):
+    """One physical file for a LIVP, still, or video. Two for a loose Live Photo."""
+    photo, clip = item["_file"], item["_clip"]
+    return (photo, clip) if clip and clip["path"] != photo["path"] else (photo,)
 
 
 @lru_cache(maxsize=24)
@@ -162,6 +186,8 @@ def join_files(records, root):
     byname = defaultdict(list)
     bycid = defaultdict(list)
     for item in records:
+        if "livp" in item:
+            continue
         byname[item["key"]].append(item)
         if item["cid"]:
             bycid[item["cid"]].append(item)
@@ -208,6 +234,12 @@ def join_files(records, root):
         if f["id"] in used and not f["still"]:
             continue
         movie, pair = pairs.get(f["id"], (None, None))
+        pack = f.get("livp")
+        if pack:
+            pair = pack["status"]
+            if "motion" in pack:
+                # Both logical resources refer to the same physical file.
+                movie = {**f, **pack["motion"], "still": False}
         kind = "live" if movie else ("photo" if f["still"] else "video")
         m = movie or (f if not f["still"] else {})
         status = pair or issue.get(f["id"]) or ("error" if f["err"] else "missing" if f["cid"] else "")
@@ -226,6 +258,7 @@ def join_files(records, root):
             m.get("size"),
             m.get("stamp"),
             m.get("cid"),
+            *([pack.get("signature")] if pack else []),
         )
         items.append(
             {
@@ -243,7 +276,8 @@ def join_files(records, root):
                 "burst": f.get("burst") is not None,
                 "landscape": f.get("width", 0) > f.get("height", 0) if kind == "photo" else False,
                 "dated": bool(f.get("dated") or m.get("dated")),
-                "size": f["size"] + (movie["size"] if movie else 0),
+                "size": f["size"] + (movie["size"] if movie and not pack else 0),
+                **({"livp": True, "livpIssue": pack.get("issue", "")} if pack else {}),
                 "status": status,
                 "seconds": m.get("duration", 0),
                 "sound": m.get("sound", False),

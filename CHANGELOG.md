@@ -1,5 +1,14 @@
 # 版本记录
 
+## [0.5.7](https://github.com/LiangJue/LumaPhotos-Windows/releases/tag/v0.5.7) · 2026-12-21 · LIVP 实况照片与离线预览
+
+- 现在可以直接打开、拖入和扫描 ZIP 封装的 `.livp` 实况照片。包内一张 HEIC、HEIF 或 JPEG 照片与一段兼容的 MOV 或 MP4 短片显示为一个项目。无需改名或手动解压。已有图库按 F5 刷新即可。
+- 打开图库后断开原盘，LIVP 和双文件实况都可使用已生成的缩略图、大图和短片预览。离线播放保留修剪范围和静音设置。查看原件详情、编辑和导出仍须连接原盘。
+- 缺少短片、标识冲突或候选不唯一时提示核对，保留可读的静态照片。包内媒体不会和外部文件配对。
+- 原片导出、完全查重和回收恢复都按一份 LIVP 原件处理。编辑后的实况副本仍导出为 HEIC 或 JPEG 加 MOV。
+
+升级前请退出旧版。安装版可直接运行新版 MSI。免安装版请双击新版 EXE，两种版本共用本机资料库。
+
 ## [0.5.6](https://github.com/LiangJue/LumaPhotos-Windows/releases/tag/v0.5.6) · 2026-12-18 · 首个公开版本
 
 - Windows 10 / 11 64 位现在提供两种下载。直接双击[单文件免安装版](https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Portable-x64.exe)，或使用[安装版](https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Setup-x64.msi)创建桌面和开始菜单快捷方式。切换前请先退出另一版，两者共用同一 Windows 用户的本机资料库。

@@ -6,7 +6,7 @@ import stat
 from pathlib import Path
 
 from .db import connect
-from .metadata import ALL, entry, join_files, uid
+from .metadata import ALL, LOOSE, entry, join_files, uid
 from .sources import decorate, indexed_entry
 
 
@@ -34,7 +34,7 @@ def normalize_selection(paths):
         raise ValueError("请分开打开文件和文件夹")
     for p in selected:
         if not p.is_file() or p.suffix.lower() not in ALL or p.name.startswith("._"):
-            raise ValueError("暂不支持这种文件，请选择 HEIC、JPEG、PNG、MOV 或 MP4 等照片和视频")
+            raise ValueError("暂不支持这种文件，请选择 LIVP、HEIC、JPEG、PNG、MOV 或 MP4 等照片和视频")
         if getattr(p.stat(follow_symlinks=False), "st_file_attributes", 0) & 0x400:
             raise ValueError("请先将文件完整保存在本机或移动硬盘")
     target = selected[0]
@@ -89,16 +89,19 @@ def first_item(db_path, source, target, read, allowed):
         add(target)
         if not records:
             raise ValueError("无法打开选中的文件")
-        with os.scandir(root) as names:
-            for desc in names:
-                if not allowed():
-                    return None, {}
-                stem, ext = os.path.splitext(desc.name)
-                if ext.lower() not in ALL or stem.casefold() != target.stem.casefold():
-                    continue
-                p = Path(desc.path)
-                if p != target and desc.is_file(follow_symlinks=False):
-                    add(p)
+        # A LIVP is self-contained. Its first view never waits for sibling
+        # enumeration, and loose photos cannot use it as their partner.
+        if target.suffix.lower() in LOOSE:
+            with os.scandir(root) as names:
+                for desc in names:
+                    if not allowed():
+                        return None, {}
+                    stem, ext = os.path.splitext(desc.name)
+                    if ext.lower() not in LOOSE or stem.casefold() != target.stem.casefold():
+                        continue
+                    p = Path(desc.path)
+                    if p != target and desc.is_file(follow_symlinks=False):
+                        add(p)
         if fresh:
             db.executemany(
                 "INSERT OR REPLACE INTO files VALUES (?,?)",

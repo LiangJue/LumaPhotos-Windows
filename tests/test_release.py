@@ -1,6 +1,7 @@
 """The local working directory and a source distribution have different scopes."""
 
 import json
+import re
 import shutil
 import zipfile
 from pathlib import Path
@@ -66,6 +67,7 @@ def test_packaging_refuses_accidental_media_and_temporary_files(tmp_path, monkey
     assert release.source_files()
     for path in (
         "demo/unlisted.JPG",
+        "demo/unlisted.LiVp",
         "app/private.sqlite3",
         "practice/.luma-trash/picture.JPG",
         "docs/私人笔记.md",
@@ -119,12 +121,24 @@ def test_release_documents_and_version():
         assert release.version in (release.base / filename).read_text("utf8")
     assert "GPL-2.0-or-later" in (release.base / "CONTRIBUTING.md").read_text("utf8")
     assert json.loads((release.base / "package.json").read_text("utf8"))["license"] == "GPL-2.0-or-later"
+    # During local testing the buttons must still point to real downloads.
+    log = (release.base / "CHANGELOG.md").read_text("utf8")
+    published = re.findall(
+        r"^## \[([\d.]+)\]\(https://github\.com/LiangJue/LumaPhotos-Windows/releases/tag/v\1\)", log, re.MULTILINE
+    )[0]
+    if published != release.version:
+        assert log.startswith(f"# 版本记录\n\n## {release.version} · 未发布\n")
     for name in ("README.md", "README.en.md"):
         intro = (release.base / name).read_text("utf8")
+        assert release.version in intro
+        if published != release.version:
+            assert f"/releases/download/v{release.version}/" not in intro
         for asset in (installer.SETUP, portable.EXE):
-            link = f"https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v{release.version}/{asset}"
+            asset = asset.replace(release.version, published)
+            link = f"https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v{published}/{asset}"
             assert intro.count(f'href="{link}"') == 2
             assert f'href="{link}"><img' in intro
         assert f"{release.label}-Windows-x64.zip" not in intro
-        assert f"/releases/tag/v{release.version}" in intro
+        assert f"LumaPhotos-{published}-Windows-x64.zip" not in intro
+        assert f"/releases/tag/v{published}" in intro
         assert "npm.cmd" not in intro and "pip install" not in intro

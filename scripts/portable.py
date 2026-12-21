@@ -39,7 +39,7 @@ def verify_archive(archive, root):
         if name not in expected and (
             file.parts[0] in ("web", "guide", "app", "practice", "demo", "docs", "ui", "work")
             or file.suffix.lower() in {
-                ".jpg", ".jpeg", ".heic", ".png", ".webp", ".ico", ".mov", ".mp4",
+                ".jpg", ".jpeg", ".heic", ".png", ".webp", ".ico", ".mov", ".mp4", ".livp",
                 ".log", ".sqlite3", ".db", ".pem", ".key", ".env",
             }
         ):

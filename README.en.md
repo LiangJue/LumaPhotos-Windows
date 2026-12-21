@@ -6,13 +6,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Setup-x64.msi"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/installer-en.svg" width="132" alt="Download the Windows installer"></a>&nbsp;
-  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Portable-x64.exe"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/portable-en.svg" width="132" alt="Download the portable Windows EXE"></a>
+  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.7/LumaPhotos-0.5.7-Setup-x64.msi"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/installer-en.svg" width="132" alt="Download the Windows installer"></a>&nbsp;
+  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.7/LumaPhotos-0.5.7-Portable-x64.exe"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/portable-en.svg" width="132" alt="Download the portable Windows EXE"></a>
 </p>
 
 <p align="center">
   Windows 10/11 · 64-bit · <a href="README.md">中文</a><br>
-  <sub>Run the portable EXE directly · <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/tag/v0.5.6">Download help</a><br>The app is free and in Simplified Chinese.</sub>
+  <sub>Run the portable EXE directly · <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/tag/v0.5.7">Download help</a><br>The app is free and in Simplified Chinese.</sub>
 </p>
 
 <br>
@@ -21,6 +21,7 @@
 
 <p align="center">
   Luma pairs each photo with its matching clip.<br>
+  You can also drag a ZIP-based <code>.livp</code> file straight into the window.<br>
   Hover for a preview, or open the photo and hold to watch the trees rush past.
 </p>
 
@@ -81,5 +82,5 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Setup-x64.msi">Windows installer</a>　·　<a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Portable-x64.exe">Portable EXE</a></strong>
+  <strong><a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.7/LumaPhotos-0.5.7-Setup-x64.msi">Windows installer</a>　·　<a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.7/LumaPhotos-0.5.7-Portable-x64.exe">Portable EXE</a></strong>
 </p>

@@ -6,13 +6,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Setup-x64.msi"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/installer-zh.svg" width="132" alt="下载 Windows 安装版"></a>&nbsp;
-  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Portable-x64.exe"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/portable-zh.svg" width="132" alt="下载免安装版，双击即可打开"></a>
+  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.7/LumaPhotos-0.5.7-Setup-x64.msi"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/installer-zh.svg" width="132" alt="下载 Windows 安装版"></a>&nbsp;
+  <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.7/LumaPhotos-0.5.7-Portable-x64.exe"><img src="https://raw.githubusercontent.com/LiangJue/LumaPhotos-Windows/main/.github/readme/portable-zh.svg" width="132" alt="下载免安装版，双击即可打开"></a>
 </p>
 
 <p align="center">
   Windows 10/11 · 64 位 · <a href="README.en.md">English</a><br>
-  <sub>免安装版双击即用 · <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/tag/v0.5.6">下载帮助</a></sub>
+  <sub>免安装版双击即用 · <a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/tag/v0.5.7">下载帮助</a></sub>
 </p>
 
 <br>
@@ -21,6 +21,7 @@
 
 <p align="center">
   拷到电脑后，照片和短片自动配对。<br>
+  常见的 <code>.livp</code> 实况照片也能直接拖进窗口，无需解压。<br>
   鼠标悬停就能预览，点开后长按播放。
 </p>
 
@@ -82,5 +83,5 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Setup-x64.msi">下载安装版</a>　·　<a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.6/LumaPhotos-0.5.6-Portable-x64.exe">下载免安装版</a></strong>
+  <strong><a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.7/LumaPhotos-0.5.7-Setup-x64.msi">下载安装版</a>　·　<a href="https://github.com/LiangJue/LumaPhotos-Windows/releases/download/v0.5.7/LumaPhotos-0.5.7-Portable-x64.exe">下载免安装版</a></strong>
 </p>

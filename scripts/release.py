@@ -161,7 +161,7 @@ def verify_runtime(candidate):
             or p.suffix.lower() in {".db", ".sqlite3", ".log", ".pem", ".key"}
         ):
             raise ValueError("Unapproved local data in portable build")
-        if p.suffix.lower() in {".jpg", ".jpeg", ".webp", ".png", ".heic", ".mov", ".mp4", ".ico"}:
+        if p.suffix.lower() in {".jpg", ".jpeg", ".webp", ".png", ".heic", ".mov", ".mp4", ".livp", ".ico"}:
             rel = p.relative_to(internal)
             if rel.parts[0] not in {"practice", "demo", "web"} and rel.as_posix() not in approved:
                 raise ValueError("Unexpected media in portable build")
@@ -189,12 +189,12 @@ def assemble(candidate, sources, release):
         shutil.copy2(base / name, folder / name)
     (folder / "开始使用.txt").write_text(
         "流光相册 " + version + "　·　Windows 10/11 x64\n\n"
-        "1. 完整解压，保留 _internal 文件夹。双击 流光相册.exe，点“体验实况照片”即可看花开。点“浏览全部样张”返回网格。\n"
-        "2. 点“打开文件”或拖入一张照片、一段视频。只读同层，优先核对实况配对。点“打开文件夹”可用 Ctrl 多选多个目录，合看子文件夹。\n"
+        "1. 打开流光相册，点“体验实况照片”即可看花开。点“浏览全部样张”返回网格。\n"
+        "2. 点“打开文件”或拖入照片、视频或 .livp 文件。无需手动解压 LIVP。点“打开文件夹”可用 Ctrl 多选多个目录，合看子文件夹。已有图库按 F5 刷新。\n"
         "3. 在图库选照片 → 加入相簿，或点“精选集 → 我的相簿”创建相簿和文件夹。照片只保存引用，不重复复制。从相簿移除不会移动原件。\n"
         "4. 大图库首次载入时，可以先看已核对的照片和实况，等配对完成后再选片和编辑。可以暂停或继续读取。\n"
         "5. 精选集 → 相似照片。候选很多时建议先查最近 120 张，继续分批或确认后查找全部。在图库顶部可暂停或继续。查找不会自动移动文件。\n"
-        "6. 精选集 → 地点与旅程。地图逐步显示整座图库的拍摄点。旅程在位置检查完成后自动整理，0.5.0 至 0.5.5 的位置索引可直接复用。\n"
+        "6. 精选集 → 地点与旅程。地图逐步显示整座图库的拍摄点。旅程在位置检查完成后自动整理，0.5.0 至 0.5.6 的位置索引可直接复用。\n"
         "7. 点旅程封面看目的地照片。点卡片下方的“看路线”进入详细路线，用左右箭头逐站回看，点时间看本站照片。选“按城市”可合看。途中照片单独保留，点“整理旅程 → 调整停留点”可更正。地名根据离线资料估算，编号仅代表拍摄顺序。来源与许可见使用说明。\n"
         "8. 确认移入最近删除会把原件和附件移入各自来源的 .luma-trash，仍占硬盘空间。重新打开原目录，从“精选集 → 最近删除”恢复。永久删除不可撤销，请保留备份。\n\n"
         "详细说明与功能地图可从程序里打开，也可直接查看 _internal\\guide 目录。\n"
